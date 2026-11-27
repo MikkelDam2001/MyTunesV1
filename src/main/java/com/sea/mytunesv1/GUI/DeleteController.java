@@ -9,6 +9,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.fxml.Initializable;
+import javafx.scene.control.cell.PropertyValueFactory;
+
+import java.net.URL;
+import java.util.ResourceBundle;
 
 public class DeleteController {
     public Label lblYesNo;
@@ -19,7 +23,6 @@ public class DeleteController {
     private TableView<Song> tblAllSongs;
 
     private SongModel songModel;
-
 
     @FXML
     public void handlePLDeleteFinal(ActionEvent actionEvent) {
