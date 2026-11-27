@@ -183,6 +183,7 @@ public class MainController {
         stage.initOwner(
                 ((Node)actionEvent.getSource()).getScene().getWindow() );
         stage.show();
+        tblAllSongs.refresh();
     }
 
     @FXML
