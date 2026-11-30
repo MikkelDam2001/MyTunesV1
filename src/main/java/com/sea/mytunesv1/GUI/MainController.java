@@ -27,6 +27,10 @@ import java.io.IOException;
 public class MainController {
 
     @FXML
+    public Button btnFilterSongs;
+    @FXML
+    public TextField txtSearchFilter;
+    @FXML
     private Label lblCurrentSong;
 
     @FXML
@@ -242,6 +246,9 @@ public class MainController {
         stage.showAndWait();
 
         tblAllSongs.refresh();
+    }
+
+    public void handleFilterSongs(ActionEvent actionEvent) {
     }
 }
 
