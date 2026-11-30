@@ -27,6 +27,10 @@ import java.io.IOException;
 public class MainController {
 
     @FXML
+    public Button btnFilterSongs;
+    @FXML
+    public TextField txtSearchFilter;
+    @FXML
     private Label lblCurrentSong;
 
     @FXML
@@ -152,15 +156,23 @@ public class MainController {
     @FXML
     public void handleDeletePlaylist(ActionEvent actionEvent) throws IOException {
         // TJEK OP PÅ EVT SPAGHETTI KODE SENERE.
+        Playlist selected = tblPlaylists.getSelectionModel().getSelectedItem();
+        if (selected == null) return;
+
+        FXMLLoader loader = new FXMLLoader(
+                HelloApplication.class.getResource("Delete/deleteplaylistdialog.fxml"));
+        Parent root = loader.load();
+
+        DeleteController deleteController = loader.getController();
+        deleteController.setPlaylistModel(playlistModel);
+        deleteController.setSelectedPlaylist(selected);
+
         Stage stage = new Stage();
-        Parent root = FXMLLoader.load(
-                Objects.requireNonNull(HelloApplication.class.getResource("Delete/deleteplaylistdialog.fxml")));
         stage.setScene(new Scene(root));
-        stage.setTitle("Delete Playlist");
+        stage.setTitle("Delete playlist");
         stage.initModality(Modality.WINDOW_MODAL);
-        stage.initOwner(
-                ((Node)actionEvent.getSource()).getScene().getWindow() );
-        stage.show();
+        stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
+        stage.showAndWait();
 
     }
     @FXML
@@ -181,6 +193,8 @@ public class MainController {
         stage.initOwner(
                 ((Node)actionEvent.getSource()).getScene().getWindow() );
         stage.show();
+
+        tblPlaylists.refresh();
     }
 
 
@@ -196,6 +210,7 @@ public class MainController {
         stage.initOwner(
                 ((Node)actionEvent.getSource()).getScene().getWindow() );
         stage.show();
+
         tblAllSongs.refresh();
     }
 
@@ -242,6 +257,9 @@ public class MainController {
         stage.showAndWait();
 
         tblAllSongs.refresh();
+    }
+
+    public void handleFilterSongs(ActionEvent actionEvent) {
     }
 }
 

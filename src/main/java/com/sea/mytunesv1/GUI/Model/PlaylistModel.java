@@ -40,5 +40,11 @@ public class PlaylistModel {
         playlistManager.editPlaylist(selectedPlaylist);
     }
 
+    public void deletePlaylist(Playlist selectedPlaylist) throws Exception {
+        //delete Playlist in DAL layer (through the layers)
+        playlistManager.deletePlaylist(selectedPlaylist);
 
+        //remove from observable list (and UI)
+        playlistsAvailable.remove(selectedPlaylist);
+    }
 }
