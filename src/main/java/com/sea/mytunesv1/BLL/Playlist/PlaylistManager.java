@@ -31,4 +31,8 @@ public class PlaylistManager {
         List<Playlist> searchResult = PlaylistSearcher.search(allPlaylists, query);
         return searchResult;
     }
+
+    public Playlist createPlaylist (Playlist newPlaylist) throws Exception {
+        return playlistDAO.createPlaylist(newPlaylist);
+    }
 }
