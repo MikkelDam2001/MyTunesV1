@@ -27,6 +27,11 @@
     -fx-cursor: hand;
 }
 
+.icon-button {
+    -fx-background-radius: 50em;
+    -fx-padding: 0;
+}
+
 .button:hover {
     -fx-background-color: #3e3e3e;
 }

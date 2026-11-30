@@ -7,6 +7,8 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="697.0" prefWidth="1039.0" styleClass="anchor-pane" stylesheets="@../../../../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sea.mytunesv1.GUI.MainController">
@@ -39,11 +41,25 @@
       <Label fx:id="lblTotalSongs" layoutX="963.0" layoutY="121.0" text="XX songs" />
       <AnchorPane layoutX="15.0" layoutY="14.0" prefHeight="90.0" prefWidth="1010.0">
          <children>
-            <TextField fx:id="txtSearchFilter" layoutX="780.0" layoutY="13.0" promptText="Filter by title or artist" />
-            <Button fx:id="btnFilterSongs" layoutX="952.0" layoutY="13.0" mnemonicParsing="false" onAction="#handleFilterSongs" text="Filter" />
-            <Button fx:id="btnPlayLast" layoutX="14.0" layoutY="13.0" mnemonicParsing="false" onAction="#handlePlayPrevious" text="&lt;---" />
-            <Button fx:id="btnPlayPause" layoutX="64.0" layoutY="13.0" mnemonicParsing="false" onAction="#handlePlayPause" styleClass="primary" text="start/pause" />
-            <Button fx:id="btnPlayNext" layoutX="151.0" layoutY="13.0" mnemonicParsing="false" onAction="#handlePlayNext" text="---&gt;" />
+            <TextField layoutX="780.0" layoutY="13.0" promptText="Filter by title or artist" />
+            <Button layoutX="952.0" layoutY="13.0" mnemonicParsing="false" text="Filter" />
+            <Button fx:id="btnPlayLast" contentDisplay="GRAPHIC_ONLY" layoutX="5.0" layoutY="25.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handlePlayPrevious" prefHeight="44.0" prefWidth="44.0" styleClass="icon-button" text="&lt;---">
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../../Images/play-previous-white-icon.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
+            <Button fx:id="btnPlayPause" layoutX="55.0" layoutY="31.0" mnemonicParsing="false" onAction="#handlePlayPause" styleClass="primary" text="start/pause" />
+            <Button fx:id="btnPlayNext" contentDisplay="GRAPHIC_ONLY" layoutX="160.0" layoutY="25.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handlePlayNext" prefHeight="44.0" prefWidth="44.0" styleClass="icon-button" text="---&gt;">
+               <graphic>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../../Images/play-next-white-icon.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
             <Slider fx:id="sldSongProgress" layoutX="435.0" layoutY="18.0" />
             <Label fx:id="lblCurrentSong" layoutX="471.0" layoutY="37.0" text="current song" />
          </children>
