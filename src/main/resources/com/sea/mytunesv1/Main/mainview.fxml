@@ -68,9 +68,23 @@
       <Button fx:id="btnNewPlaylist" layoutX="14.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleNewPlaylist" text="New" />
       <Button fx:id="btnEditPlaylist" layoutX="66.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleEditPlaylist" text="Edit" />
       <Button fx:id="btnDeletePlaylist" layoutX="114.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleDeletePlaylist" styleClass="danger" text="Delete" />
-      <Button fx:id="btnMoveUp" layoutX="282.0" layoutY="660.0" mnemonicParsing="false" onAction="#handleMoveUp" text="Button" />
-      <Button fx:id="btnMoveDown" layoutX="348.0" layoutY="659.0" mnemonicParsing="false" onAction="#handleMoveDown" text="Button" />
-      <Button fx:id="btnDeleteSongOnPlaylist" layoutX="498.0" layoutY="659.0" mnemonicParsing="false" onAction="#handleDeleteSongOnPlaylist" styleClass="danger" text="Delete" />
+      <Button fx:id="btnMoveUp" layoutX="282.0" layoutY="658.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleMoveUp" prefHeight="30.0" prefWidth="44.0">
+         <graphic>
+            <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../../Images/move-up.png" />
+               </image>
+            </ImageView>
+         </graphic></Button>
+      <Button fx:id="btnMoveDown" layoutX="340.0" layoutY="658.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleMoveDown" prefHeight="30.0" prefWidth="44.0">
+         <graphic>
+            <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../../Images/move-down.png" />
+               </image>
+            </ImageView>
+         </graphic></Button>
+      <Button fx:id="btnDeleteSongOnPlaylist" layoutX="480.0" layoutY="659.0" mnemonicParsing="false" onAction="#handleDeleteSongOnPlaylist" styleClass="danger" text="Delete" />
       <Button fx:id="btnNewSong" layoutX="572.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleNewSong" text="New" />
       <Button fx:id="btnEditSong" layoutX="626.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleEditSong" text="Edit" />
       <Button fx:id="btnDeleteSong" layoutX="679.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleDeleteSong" styleClass="danger" text="Delete" />
