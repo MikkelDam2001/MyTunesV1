@@ -110,10 +110,14 @@ public class MainController {
     }
     @FXML
     public void handleNewPlaylist(ActionEvent actionEvent) throws IOException {
+        FXMLLoader loader = new FXMLLoader(
+                HelloApplication.class.getResource("New/newplaylistdialog.fxml"));
+        Parent root = loader.load();
+        PlaylistController playlistController = loader.getController();
+        playlistController.setPlaylistModel(playlistModel);
+
         // TJEK OP PÅ EVT SPAGHETTI KODE SENERE.
         Stage stage = new Stage();
-        Parent root = FXMLLoader.load(
-                Objects.requireNonNull(HelloApplication.class.getResource("New/newplaylistdialog.fxml")));
         stage.setScene(new Scene(root));
         stage.setTitle("Add New Playlist");
         stage.initModality(Modality.WINDOW_MODAL);

@@ -1,6 +1,7 @@
 package com.sea.mytunesv1.GUI.Model;
 
 import com.sea.mytunesv1.BE.Playlist;
+import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.BLL.Playlist.PlaylistManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -27,6 +28,11 @@ public class PlaylistModel {
         List<Playlist> searchResults = playlistManager.searchPlaylists(query);
         playlistsAvailable.clear();
         playlistsAvailable.addAll(searchResults);
+    }
+
+    public void createPlaylist(Playlist newPlaylist) throws Exception {
+        Playlist createdPlaylist = playlistManager.createPlaylist(newPlaylist);
+        playlistsAvailable.add(createdPlaylist);
     }
 
 
