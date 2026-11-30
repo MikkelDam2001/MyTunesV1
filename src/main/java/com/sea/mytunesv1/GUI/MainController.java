@@ -152,7 +152,6 @@ public class MainController {
     @FXML
     public void handleDeletePlaylist(ActionEvent actionEvent) throws IOException {
         // TJEK OP PÅ EVT SPAGHETTI KODE SENERE.
-
         Stage stage = new Stage();
         Parent root = FXMLLoader.load(
                 Objects.requireNonNull(HelloApplication.class.getResource("Delete/deleteplaylistdialog.fxml")));
@@ -173,7 +172,6 @@ public class MainController {
     @FXML
     public void handleDeleteSongOnPlaylist(ActionEvent actionEvent) throws IOException {
         // TJEK OP PÅ EVT SPAGHETTI KODE SENERE.
-
         Stage stage = new Stage();
         Parent root = FXMLLoader.load(
                 Objects.requireNonNull(HelloApplication.class.getResource("Delete/deletesongonplaylistdialog.fxml")));
@@ -198,11 +196,11 @@ public class MainController {
         stage.initOwner(
                 ((Node)actionEvent.getSource()).getScene().getWindow() );
         stage.show();
+        tblAllSongs.refresh();
     }
 
     @FXML
     public void handleEditSong(ActionEvent actionEvent) throws IOException {
-        // TJEK LINJE 150 i MRS APPLIKATION, DER SKAL LAVES NY CLASS TIL TIL EDIT MÅSKE.
         Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
@@ -225,8 +223,6 @@ public class MainController {
     }
     @FXML
     public void handleDeleteSong(ActionEvent actionEvent) throws IOException {
-        // TJEK LINJE 174 I MRS APPLIKATION, CLASS ER OPRETTET TIL DELETE METODE.
-        // TJEK OP PÅ EVT SPAGHETTI KODE SENERE.
         Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
@@ -247,7 +243,5 @@ public class MainController {
 
         tblAllSongs.refresh();
     }
-
-
 }
 
