@@ -99,7 +99,7 @@ public class EditController {
     public void setPlaylistModel(PlaylistModel playlistModel) {this.playlistModel = playlistModel;
     }
 
-    public void setSelectedPlaylist(Playlist selected) {this.selectedPlaylist = selectedPlaylist;
+    public void setSelectedPlaylist(Playlist selected) {this.selectedPlaylist = selected;
     }
 }
 
