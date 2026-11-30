@@ -40,6 +40,8 @@ public class MainController {
     @FXML
     private ListView lstSongsOnPlaylist;
     @FXML
+    private Label lblChosenPlaylist;
+    @FXML
     private Button btnPlayNext, btnPlayLast,btnStartPause;
     @FXML
     private Button btnNewPlaylist,btnEditPlaylist,btnDeletePlaylist;
@@ -258,6 +260,7 @@ public class MainController {
 
         tblAllSongs.refresh();
     }
+
 
     public void handleFilterSongs(ActionEvent actionEvent) {
     }
