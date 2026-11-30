@@ -36,7 +36,7 @@
       </TableView>
       <ListView fx:id="lstSongsOnPlaylist" layoutX="282.0" layoutY="138.0" prefHeight="514.0" prefWidth="271.0" />
       <Label layoutX="282.0" layoutY="122.0" prefHeight="17.0" prefWidth="121.0" text="SONGS IN PLAYLIST" />
-      <Label layoutX="479.0" layoutY="122.0" prefHeight="17.0" prefWidth="81.0" text="Playlist name" />
+      <Label fx:id="lblChosenPlaylist" layoutX="479.0" layoutY="122.0" prefHeight="17.0" prefWidth="81.0" text="Playlist name" />
       <Label layoutX="572.0" layoutY="121.0" prefHeight="17.0" prefWidth="107.0" text="ALL SONGS" />
       <Label fx:id="lblTotalSongs" layoutX="963.0" layoutY="121.0" text="XX songs" />
       <AnchorPane layoutX="15.0" layoutY="14.0" prefHeight="90.0" prefWidth="1010.0">

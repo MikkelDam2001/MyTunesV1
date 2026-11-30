@@ -32,15 +32,14 @@ public class MainController {
     public TextField txtSearchFilter;
     @FXML
     private Label lblCurrentSong;
-
+    @FXML
+    private Label lblChosenPlaylist;
     @FXML
     private TableView<Playlist> tblPlaylists;
     @FXML
     public TableView<Song> tblAllSongs;
     @FXML
     private ListView lstSongsOnPlaylist;
-    @FXML
-    private Label lblChosenPlaylist;
     @FXML
     private Button btnPlayNext, btnPlayLast,btnStartPause;
     @FXML
@@ -84,6 +83,11 @@ public class MainController {
                     musicController.playSong(selected, lblCurrentSong);
                 }
             }
+        });
+
+        tblPlaylists.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
+            // newValue er den playlist, der er valgt
+            lblChosenPlaylist.setText(newValue.getName());
         });
 
         // I initialize method
