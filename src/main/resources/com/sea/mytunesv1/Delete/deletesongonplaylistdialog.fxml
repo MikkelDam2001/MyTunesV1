@@ -6,17 +6,17 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<DialogPane prefHeight="116.0" prefWidth="200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sea.mytunesv1.GUI.DeleteController">
+<DialogPane prefHeight="143.0" prefWidth="272.0" styleClass="anchor-pane" stylesheets="@../../../../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sea.mytunesv1.GUI.DeleteController">
    <content>
-      <AnchorPane prefHeight="108.0" prefWidth="200.0">
+      <AnchorPane prefHeight="174.0" prefWidth="234.0" styleClass="anchor-pane">
          <children>
-            <Label fx:id="lblYesNo" layoutX="56.0" layoutY="31.0" text="Are you sure">
+            <Label fx:id="lblYesNo" layoutX="102.0" layoutY="44.0" text="Are you sure">
                <font>
                   <Font size="15.0" />
                </font>
             </Label>
-            <Button fx:id="btnSongOnPLDeleteFinal" layoutX="42.0" layoutY="70.0" mnemonicParsing="false" onAction="#handleSongOnPLDeleteFinal" text="Delete" />
-            <Button fx:id="btnSongOnPLCancelFinal" layoutX="105.0" layoutY="70.0" mnemonicParsing="false" onAction="#handleSongOnPLCancelFinal" text="Cancel" />
+            <Button fx:id="btnSongOnPLDeleteFinal" layoutX="64.0" layoutY="70.0" mnemonicParsing="false" onAction="#handleSongOnPLDeleteFinal" styleClass="danger" text="Delete" />
+            <Button fx:id="btnSongOnPLCancelFinal" layoutX="136.0" layoutY="70.0" mnemonicParsing="false" onAction="#handleSongOnPLCancelFinal" text="Cancel" />
          </children>
       </AnchorPane>
    </content>

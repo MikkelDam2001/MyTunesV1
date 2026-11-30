@@ -9,7 +9,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="697.0" prefWidth="1039.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sea.mytunesv1.GUI.MainController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="697.0" prefWidth="1039.0" styleClass="anchor-pane" stylesheets="@../../../../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sea.mytunesv1.GUI.MainController">
    <children>
       <TableView fx:id="tblAllSongs" layoutX="572.0" layoutY="138.0" prefHeight="514.0" prefWidth="453.0">
         <columns>
@@ -42,7 +42,7 @@
             <TextField layoutX="780.0" layoutY="13.0" promptText="Filter by title or artist" />
             <Button layoutX="952.0" layoutY="13.0" mnemonicParsing="false" text="Filter" />
             <Button fx:id="btnPlayLast" layoutX="14.0" layoutY="13.0" mnemonicParsing="false" onAction="#handlePlayPrevious" text="&lt;---" />
-            <Button fx:id="btnPlayPause" layoutX="64.0" layoutY="13.0" mnemonicParsing="false" onAction="#handlePlayPause" text="start/pause" />
+            <Button fx:id="btnPlayPause" layoutX="64.0" layoutY="13.0" mnemonicParsing="false" onAction="#handlePlayPause" styleClass="primary" text="start/pause" />
             <Button fx:id="btnPlayNext" layoutX="151.0" layoutY="13.0" mnemonicParsing="false" onAction="#handlePlayNext" text="---&gt;" />
             <Slider fx:id="sldSongProgress" layoutX="435.0" layoutY="18.0" />
             <Label fx:id="lblCurrentSong" layoutX="471.0" layoutY="37.0" text="current song" />
@@ -51,12 +51,12 @@
       <Label layoutX="14.0" layoutY="121.0" text="PLAYLISTS" />
       <Button fx:id="btnNewPlaylist" layoutX="14.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleNewPlaylist" text="New" />
       <Button fx:id="btnEditPlaylist" layoutX="66.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleEditPlaylist" text="Edit" />
-      <Button fx:id="btnDeletePlaylist" layoutX="114.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleDeletePlaylist" text="Delete" />
+      <Button fx:id="btnDeletePlaylist" layoutX="114.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleDeletePlaylist" styleClass="danger" text="Delete" />
       <Button fx:id="btnMoveUp" layoutX="282.0" layoutY="660.0" mnemonicParsing="false" onAction="#handleMoveUp" text="Button" />
       <Button fx:id="btnMoveDown" layoutX="348.0" layoutY="659.0" mnemonicParsing="false" onAction="#handleMoveDown" text="Button" />
-      <Button fx:id="btnDeleteSongOnPlaylist" layoutX="498.0" layoutY="659.0" mnemonicParsing="false" onAction="#handleDeleteSongOnPlaylist" text="Delete" />
+      <Button fx:id="btnDeleteSongOnPlaylist" layoutX="498.0" layoutY="659.0" mnemonicParsing="false" onAction="#handleDeleteSongOnPlaylist" styleClass="danger" text="Delete" />
       <Button fx:id="btnNewSong" layoutX="572.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleNewSong" text="New" />
       <Button fx:id="btnEditSong" layoutX="626.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleEditSong" text="Edit" />
-      <Button fx:id="btnDeleteSong" layoutX="679.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleDeleteSong" text="Delete" />
+      <Button fx:id="btnDeleteSong" layoutX="679.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleDeleteSong" styleClass="danger" text="Delete" />
    </children>
 </AnchorPane>
