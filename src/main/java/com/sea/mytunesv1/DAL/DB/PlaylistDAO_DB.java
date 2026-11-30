@@ -2,6 +2,7 @@ package com.sea.mytunesv1.DAL.DB;
 
 //project imports
 import com.sea.mytunesv1.BE.Playlist;
+import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.DAL.IPlaylistDataAcces;
 
 //java imports
@@ -107,5 +108,19 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
     }
     @Override
     public void deletePlaylist(Playlist playlist) throws Exception {
+        String sql = "DELETE FROM Playlist WHERE Id = ?";
+
+        // try-with-resources
+        try (Connection conn = dbConnector.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)){
+
+            // bind parameters til ?
+            stmt.setInt(1, playlist.getId());
+
+            // run the sql command
+            stmt.executeUpdate();
+        }
+    }
 }
-}
+
+

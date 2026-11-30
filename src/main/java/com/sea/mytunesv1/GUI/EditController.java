@@ -100,6 +100,7 @@ public class EditController {
     }
 
     public void setSelectedPlaylist(Playlist selected) {this.selectedPlaylist = selected;
+    txtNameOfNewPlaylist.setText(selected.getName());
     }
 }
 

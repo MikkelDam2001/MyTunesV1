@@ -1,7 +1,9 @@
 package com.sea.mytunesv1.GUI;
 
 // Java FX imports
+import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
+import com.sea.mytunesv1.GUI.Model.PlaylistModel;
 import com.sea.mytunesv1.GUI.Model.SongModel;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,21 +20,14 @@ public class DeleteController {
 
     private SongModel songModel;
     private Song selectedSong;
+    private PlaylistModel playlistModel;
+    private Playlist selectedPlaylist;
 
     public void setSongModel(SongModel songModel) {
         this.songModel = songModel;
     }
     public void setSelectedSong(Song selectedSong) {
         this.selectedSong = selectedSong;
-    }
-
-    @FXML
-    public void handlePLDeleteFinal(ActionEvent actionEvent) {
-    }
-
-    @FXML
-    public void handlePLCancelFinal(ActionEvent actionEvent) {
-        ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
     }
 
     //Her vil vi slette sangen fra allsongs listen.
@@ -56,6 +51,29 @@ public class DeleteController {
 
     @FXML
     public void handleSongOnPLCancelFinal(ActionEvent actionEvent) {
+        ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
+    }
+
+
+
+    public void setPlaylistModel(PlaylistModel playlistModel) {this.playlistModel = playlistModel;
+    }
+
+    public void setSelectedPlaylist(Playlist selected) {this.selectedPlaylist = selected;
+    }
+
+    //Her vil vi slette playlisten fra playlists listen.
+    @FXML
+    public void handlePLDeleteFinal(ActionEvent actionEvent) throws Exception {
+
+        if (selectedPlaylist != null) {
+            playlistModel.deletePlaylist(selectedPlaylist);
+        }
+        ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
+    }
+
+    @FXML
+    public void handlePLCancelFinal(ActionEvent actionEvent) {
         ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
     }
 }
