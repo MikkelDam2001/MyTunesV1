@@ -35,4 +35,7 @@ public class PlaylistManager {
     public Playlist createPlaylist (Playlist newPlaylist) throws Exception {
         return playlistDAO.createPlaylist(newPlaylist);
     }
-}
+    public void editPlaylist (Playlist selectedPlaylist) throws Exception{
+        playlistDAO.editPlaylist(selectedPlaylist);
+
+}   }

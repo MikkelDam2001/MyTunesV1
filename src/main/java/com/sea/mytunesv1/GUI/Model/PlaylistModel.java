@@ -35,5 +35,10 @@ public class PlaylistModel {
         playlistsAvailable.add(createdPlaylist);
     }
 
+    public void editPlaylist(Playlist selectedPlaylist) throws Exception {
+        //Update playlist in DAL layer (through the layers)
+        playlistManager.editPlaylist(selectedPlaylist);
+    }
+
 
 }

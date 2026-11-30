@@ -1,6 +1,8 @@
 package com.sea.mytunesv1.GUI;
 
+import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
+import com.sea.mytunesv1.GUI.Model.PlaylistModel;
 import com.sea.mytunesv1.GUI.Model.SongModel;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -21,9 +23,13 @@ public class EditController {
     private ComboBox<String> cmbCategory;
     @FXML
     private Button btnSaveSongEdit, btnCancelSongEdit;
+    @FXML
+    private TextField txtNameOfNewPlaylist;
     private SongModel songModel;
     private Song selectedSong;
     private File selectedFile;
+    private Playlist selectedPlaylist;
+    private PlaylistModel playlistModel;
 
     public void setSongModel(SongModel songModel) {
         this.songModel = songModel;
@@ -34,11 +40,20 @@ public class EditController {
     }
 
     public void initialize() {
-        cmbCategory.getItems().addAll("Pop", "Rock", "Hip-Hop", "Jazz", "Classical", "Electronic", "Country", "R&B", "House");
+        if(cmbCategory != null)
+            cmbCategory.getItems().addAll("Pop", "Rock", "Hip-Hop", "Jazz", "Classical", "Electronic", "Country", "R&B", "House");
     }
 
     @FXML
-    public void handleSavePlaylistEdit(ActionEvent actionEvent) {
+    public void handleSavePlaylistEdit(ActionEvent actionEvent) throws Exception {
+        if (selectedPlaylist != null) {
+            selectedPlaylist.setName(txtNameOfNewPlaylist.getText());
+            playlistModel.editPlaylist(selectedPlaylist);
+        }
+
+        ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
+
+
     }
 
     @FXML
@@ -54,13 +69,12 @@ public class EditController {
     @FXML
     public void handleSaveSongEdit(ActionEvent actionEvent) throws Exception {
 
-        if (selectedSong != null)
+        if (selectedSong != null){
             selectedSong.setTitle(txtTitle.getText());
             selectedSong.setArtist(txtArtist.getText());
             selectedSong.setCategory(cmbCategory.getValue());
             selectedSong.setTime(txtLength.getLength());
             selectedSong.setFilepath(txtFile.getText());
-        {
             songModel.editSong(selectedSong);
         }
         ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
@@ -81,4 +95,11 @@ public class EditController {
             txtFile.setText(file.getName());
         }
     }
+
+    public void setPlaylistModel(PlaylistModel playlistModel) {this.playlistModel = playlistModel;
+    }
+
+    public void setSelectedPlaylist(Playlist selected) {this.selectedPlaylist = selectedPlaylist;
+    }
 }
+
