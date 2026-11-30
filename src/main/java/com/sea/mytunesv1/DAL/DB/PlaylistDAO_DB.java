@@ -84,11 +84,28 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
 
     @Override
     public void editPlaylist(Playlist playlist) throws Exception {
+        String sql = "UPDATE Playlist SET Name = ?, Songs = ?, Time = ? WHERE Id = ?";
+
+        // try-with-resources
+        try (Connection conn = dbConnector.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)){
+
+            // bind parameters til ?
+            stmt.setString(1, playlist.getName());
+            stmt.setInt(2, playlist.getSongs());
+            stmt.setInt(3, playlist.getTime());
+            stmt.setInt(4, playlist.getId());
+
+
+            // run the sql command
+            stmt.executeUpdate();
 
     }
 
+
+
+    }
     @Override
     public void deletePlaylist(Playlist playlist) throws Exception {
-
-    }
+}
 }

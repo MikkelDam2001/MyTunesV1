@@ -9,6 +9,7 @@ import com.sea.mytunesv1.GUI.Model.SongModel;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
@@ -48,9 +49,14 @@ public class PlaylistController {
         }
     }
 
-    private void displayError(Exception err) {
+    private void displayError(Throwable t)  {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Something went wrong");
+        alert.setHeaderText(t.getMessage());
+        alert.showAndWait();
     }
 
     public void handleCancelNewPlaylist(ActionEvent actionEvent) {
+        ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
     }
 }

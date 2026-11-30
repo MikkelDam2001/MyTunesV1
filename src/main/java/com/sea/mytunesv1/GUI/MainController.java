@@ -128,15 +128,26 @@ public class MainController {
     @FXML
     public void handleEditPlaylist(ActionEvent actionEvent) throws IOException {
 
+        Playlist selected = tblPlaylists.getSelectionModel().getSelectedItem();
+        if (selected == null) return;
+
+        FXMLLoader loader = new FXMLLoader(
+                HelloApplication.class.getResource("Edit/editplaylistdialog.fxml"));
+        Parent root = loader.load();
+
+        EditController editController = loader.getController();
+        editController.setPlaylistModel(playlistModel);
+        editController.setSelectedPlaylist(selected);
+
         Stage stage = new Stage();
-        Parent root = FXMLLoader.load(
-                Objects.requireNonNull(HelloApplication.class.getResource("Edit/editplaylistdialog.fxml")));
         stage.setScene(new Scene(root));
-        stage.setTitle("Edit Playlist");
+        stage.setTitle("Edit playlist");
         stage.initModality(Modality.WINDOW_MODAL);
-        stage.initOwner(
-                ((Node)actionEvent.getSource()).getScene().getWindow() );
-        stage.show();
+        stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
+        stage.showAndWait();
+
+        tblPlaylists.refresh();
+
     }
     @FXML
     public void handleDeletePlaylist(ActionEvent actionEvent) throws IOException {
