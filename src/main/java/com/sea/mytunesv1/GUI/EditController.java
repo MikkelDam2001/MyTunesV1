@@ -37,6 +37,7 @@ public class EditController {
 
     public void setSelectedSong(Song selectedSong) {
         this.selectedSong = selectedSong;
+
     }
 
     public void initialize() {

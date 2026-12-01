@@ -1,5 +1,6 @@
 package com.sea.mytunesv1.DAL.DB;
 
+import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.DAL.ISongDataAcces;
 
@@ -34,5 +35,10 @@ public class SongDAO_Mock implements ISongDataAcces {
     @Override
     public void deleteSong(Song song) throws Exception {
 
+    }
+
+    @Override
+    public List<Song> getSongsOnPlaylist(Playlist playlist) throws Exception {
+        return List.of();
     }
 }

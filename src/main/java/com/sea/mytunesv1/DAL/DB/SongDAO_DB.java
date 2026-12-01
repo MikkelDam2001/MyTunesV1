@@ -1,5 +1,6 @@
 package com.sea.mytunesv1.DAL.DB;
 
+import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.DAL.ISongDataAcces;
 
@@ -122,4 +123,44 @@ public class SongDAO_DB implements ISongDataAcces {
             stmt.executeUpdate();
         }
     }
+    @Override
+    public List<Song> getSongsOnPlaylist(Playlist playlist) throws Exception {
+        List<Song> songsOnPlaylist = new ArrayList<>();
+        String sql = "SELECT Song.Time,Song.Title,Song.Artist,Song.Category,Song.FilePath,Song.Id\n" +
+                "FROM Song\n" +
+                "JOIN Playlist_Songs ON Song.Id= Playlist_Songs.Song_Id\n" +
+                "WHERE Playlist_Songs.Playlist_Id = ?;";
+
+
+        // get data from db
+        // try-with-resources
+        try (Connection conn = dbConnector.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            // bind parameters til ? nummer 1 (det eneste)
+            stmt.setInt(1, playlist.getId());
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+
+                // transfer rows to arraylist
+                int id = rs.getInt("Id");
+                String title = rs.getString("Title");
+                String artist = rs.getString("Artist");
+                String category = rs.getString("Category");
+                int time = rs.getInt("Time");
+                String filePath = rs.getString("FilePath");
+
+
+                songsOnPlaylist.add(new Song(id, title, artist, category, time, filePath));
+            }
+
+        }
+
+        return songsOnPlaylist;
+    }
+
+
+
+
 }

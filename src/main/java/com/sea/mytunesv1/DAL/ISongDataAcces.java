@@ -1,5 +1,6 @@
 package com.sea.mytunesv1.DAL;
 
+import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 
 import java.util.List;
@@ -13,4 +14,5 @@ public interface ISongDataAcces {
 
     void deleteSong (Song song) throws Exception;
 
+    List<Song> getSongsOnPlaylist(Playlist playlist) throws Exception;
 }

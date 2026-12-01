@@ -1,5 +1,6 @@
 package com.sea.mytunesv1.GUI.Model;
 
+import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.BLL.Song.SongManager;
 import javafx.collections.FXCollections;
@@ -13,6 +14,7 @@ public class SongModel {
     private FilteredList <Song> filteredList;
 
     private ObservableList <Song> songsAvailable;
+    private ObservableList <Song> songsOnAPlaylist;
 
     private SongManager songManager;
 
@@ -20,6 +22,7 @@ public class SongModel {
         songManager = new SongManager();
         songsAvailable = FXCollections.observableArrayList();
         songsAvailable.addAll(songManager.getAllSongs());
+        songsOnAPlaylist = FXCollections.observableArrayList();
         filteredList = new FilteredList<>(songsAvailable);
     }
 
@@ -53,4 +56,14 @@ public class SongModel {
         //songsAvailable.update(selectedSong);
     }
 
+    public void songsOnPlaylist(Playlist playlist) throws Exception{
+        List<Song> searchResults = songManager.songsOnPlaylist(playlist);
+        songsOnAPlaylist.clear();
+        songsOnAPlaylist.addAll(searchResults);
+    }
+
+    public ObservableList<Song> getSongsOnAPlaylist() {
+        return songsOnAPlaylist;
+    }
 }
+

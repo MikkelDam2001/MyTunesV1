@@ -73,6 +73,7 @@ public class MainController {
     public void initialize()  {
         tblAllSongs.setItems(songModel.getSongsAvailable());
         tblPlaylists.setItems(playlistModel.getPlaylistsAvailable());
+        lstSongsOnPlaylist.setItems(songModel.getSongsOnAPlaylist());
 
         //lisener til at tjekke efter dobbeltklik på en sang
         tblAllSongs.setOnMouseClicked(event -> {
@@ -86,12 +87,21 @@ public class MainController {
             }
         });
 
-        //listner på playlister, der ændre teksten på label Playlist Navn
+        //listner på playlister, der ændre teksten på label Playlist Navn, og viser den valgte playliste
         tblPlaylists.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
             // newValue er den playlist, der er valgt, og køre kun så længe en playlist er valgt
             if (newValue != null) {
                 lblChosenPlaylist.setText(newValue.getName());
+
+                try {
+                    songModel.songsOnPlaylist(newValue);
+                }
+                catch (Exception e) {
+                    displayError(e);
+                    e.printStackTrace();
+                }
             }
+
         });
 
         // I initialize method
