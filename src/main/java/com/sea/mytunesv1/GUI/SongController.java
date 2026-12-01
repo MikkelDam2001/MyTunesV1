@@ -31,6 +31,8 @@ public class SongController {
 
     private File selectedFile;
 
+    private int selectedSongDuration;
+
 
     public void setSongModel(SongModel songModel) {
         this.songModel = songModel;
@@ -66,6 +68,9 @@ public class SongController {
             // Gets the song duration through SongModel
             songModel.getSongDuration(file).thenAccept(duration -> {
 
+                // Get duration, so we can use it in database as number/int...1234
+                selectedSongDuration = duration;
+
                 // Displays the duration as minutes:seconds
                 int minutes = duration / 60;
                 int seconds = duration % 60;
@@ -91,7 +96,7 @@ public class SongController {
         if (genre == null){
             return;
         }
-        int time = txtLength.getLength();
+        int time = selectedSongDuration;
         String filepath = txtFile.getText();
 
         Song newSong = new Song(-1, title, artist, genre, time, filepath);
