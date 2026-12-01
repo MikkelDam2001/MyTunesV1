@@ -86,6 +86,9 @@ public class MainController {
         playPauseView.setFitHeight(64);
         btnPlayPause.setGraphic(playPauseView);
 
+        musicController.currentSongProperty().addListener((obs, old, song) ->
+                lblCurrentSong.setText(song.getTitle() + " - " + song.getArtist()));
+
         musicController.playingProperty().addListener((obs, wasPlaying, isPlaying) ->
                 playPauseView.setImage(isPlaying ? pauseImage : playImage));
 
@@ -95,7 +98,8 @@ public class MainController {
                 if (selected != null) {
                     System.out.println("Selected: ");
                     System.out.println(selected);
-                    musicController.playSong(selected, lblCurrentSong);
+                    musicController.setPlaylist(
+                            tblAllSongs.getItems(),tblAllSongs.getSelectionModel().getSelectedIndex());
                 }
             }
         });
@@ -129,9 +133,11 @@ public class MainController {
 
     @FXML
     public void handlePlayNext(ActionEvent actionEvent){
+        musicController.playNext();
     }
     @FXML
     public void handlePlayPrevious(ActionEvent actionEvent){
+        musicController.playPrevious();
     }
     @FXML
     public void handlePlayPause(ActionEvent actionEvent){
@@ -232,9 +238,8 @@ public class MainController {
         stage.setScene(new Scene(root));
         stage.setTitle("Add New Song");
         stage.initModality(Modality.WINDOW_MODAL);
-        stage.initOwner(
-                ((Node)actionEvent.getSource()).getScene().getWindow() );
-        stage.show();
+        stage.initOwner(((Node)actionEvent.getSource()).getScene().getWindow() );
+        stage.showAndWait();
 
         tblAllSongs.refresh();
     }
