@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<DialogPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="327.0" prefWidth="482.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sea.mytunesv1.GUI.SongController">
+<DialogPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="367.0" prefWidth="522.0" styleClass="anchor-pane" stylesheets="@../../../../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sea.mytunesv1.GUI.SongController">
    <expandableContent>
       <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="200.0" prefWidth="320.0" />
    </expandableContent>
@@ -41,7 +41,7 @@
             <Label text="Mp3 file" GridPane.rowIndex="5" />
             <TextField fx:id="txtTitle" promptText="Song title" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <TextField fx:id="txtArtist" promptText="Artist name" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <ComboBox fx:id="cmbCategory" editable="true" prefWidth="150.0" promptText="Genre" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <ComboBox fx:id="cmbCategory" editable="true" prefWidth="150.0" promptText="Genre" styleClass="anchor-pane" GridPane.columnIndex="1" GridPane.rowIndex="3" />
             <TextField fx:id="txtLength" prefHeight="26.0" prefWidth="66.0" promptText="MM:SS" GridPane.columnIndex="1" GridPane.rowIndex="4">
                <GridPane.margin>
                   <Insets right="280.0" />
@@ -60,12 +60,12 @@
                   <Button fx:id="btnChoose" mnemonicParsing="false" onAction="#handleChooseFile" text="Choose" />
                </children>
             </HBox>
-            <Button fx:id="btnCancelNewSong" mnemonicParsing="false" onAction="#handleCancelNewSong" text="Cancel" GridPane.columnIndex="1" GridPane.rowIndex="7">
+            <Button fx:id="btnCancelNewSong" mnemonicParsing="false" onAction="#handleCancelNewSong" prefHeight="38.0" prefWidth="99.0" styleClass="danger" text="Cancel" GridPane.columnIndex="1" GridPane.rowIndex="7">
                <GridPane.margin>
                   <Insets left="263.0" />
                </GridPane.margin>
             </Button>
-            <Button fx:id="btnSaveNewSong" mnemonicParsing="false" onAction="#handleSaveNewSong" text="Save" GridPane.columnIndex="1" GridPane.rowIndex="6">
+            <Button fx:id="btnSaveNewSong" mnemonicParsing="false" onAction="#handleSaveNewSong" prefHeight="31.0" prefWidth="73.0" styleClass="primary" text="Save" GridPane.columnIndex="1" GridPane.rowIndex="6">
                <GridPane.margin>
                   <Insets left="273.0" />
                </GridPane.margin>

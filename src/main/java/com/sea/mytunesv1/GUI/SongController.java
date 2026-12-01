@@ -32,6 +32,11 @@ public class SongController {
     private File selectedFile;
 
 
+    public void setSongModel(SongModel songModel) {
+        this.songModel = songModel;
+    }
+
+
     @FXML
     public void initialize(){
         cmbCategory.getItems().addAll("Pop", "Rock", "Hip-Hop", "Jazz", "Classical", "Electronic", "Country", "R&B", "House");
