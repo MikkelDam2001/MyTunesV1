@@ -27,6 +27,14 @@
     -fx-cursor: hand;
 }
 
+#btnPlayPause {
+    -fx-background-color: #1ED760;
+    -fx-background-radius: 50%;
+    -fx-min-width: 64px;  -fx-min-height: 64px;
+    -fx-max-width: 64px;  -fx-max-height: 64px;
+}
+#btnPlayPause:hover { -fx-background-color: #3BE477; }
+
 .icon-button {
     -fx-background-radius: 50em;
     -fx-padding: 0;

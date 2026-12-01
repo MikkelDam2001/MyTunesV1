@@ -37,6 +37,9 @@ public class EditController {
 
     public void setSelectedSong(Song selectedSong) {
         this.selectedSong = selectedSong;
+        txtTitle.setText(selectedSong.getTitle());
+        txtArtist.setText(selectedSong.getArtist());
+        txtFile.setText(selectedSong.getFilepath());
 
     }
 

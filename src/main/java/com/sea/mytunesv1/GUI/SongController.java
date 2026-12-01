@@ -32,6 +32,11 @@ public class SongController {
     private File selectedFile;
 
 
+    public void setSongModel(SongModel songModel) {
+        this.songModel = songModel;
+    }
+
+
     @FXML
     public void initialize(){
         cmbCategory.getItems().addAll("Pop", "Rock", "Hip-Hop", "Jazz", "Classical", "Electronic", "Country", "R&B", "House");
@@ -58,6 +63,17 @@ public class SongController {
             // sets file
             selectedFile = file;
             txtFile.setText(file.getName());
+            // Gets the song duration through SongModel
+            songModel.getSongDuration(file).thenAccept(duration -> {
+
+                // Displays the duration as minutes:seconds
+                int minutes = duration / 60;
+                int seconds = duration % 60;
+
+                String formattedDuration = String.format("%d:%02d", minutes, seconds);
+
+                txtLength.setText(formattedDuration);
+            });
         }
     }
 

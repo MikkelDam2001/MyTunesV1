@@ -3,11 +3,14 @@ package com.sea.mytunesv1.GUI.Model;
 import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.BLL.Song.SongManager;
+import com.sea.mytunesv1.DAL.Mp3MetadataReader;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 
+import java.io.File;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 public class SongModel {
 
@@ -18,8 +21,15 @@ public class SongModel {
 
     private SongManager songManager;
 
+    // Opretter en Mp3MetadataReader, som kan læse længden på MP3-filer.
+    private Mp3MetadataReader mp3MetadataReader;
+
     public SongModel() throws Exception {
         songManager = new SongManager();
+
+        // Opretter en Mp3MetadataReader, som kan læse MP3-filernes længde.
+        mp3MetadataReader = new Mp3MetadataReader();
+
         songsAvailable = FXCollections.observableArrayList();
         songsAvailable.addAll(songManager.getAllSongs());
         songsOnAPlaylist = FXCollections.observableArrayList();
@@ -65,5 +75,12 @@ public class SongModel {
     public ObservableList<Song> getSongsOnAPlaylist() {
         return songsOnAPlaylist;
     }
+    public CompletableFuture<Integer> getSongDuration(File file) {
+
+        // Sender MP3-filen videre til Mp3MetadataReader.
+        // Den returnerer sangens længde i sekunder.
+        return mp3MetadataReader.getDuration(file);
+    }
+
 }
 

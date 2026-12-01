@@ -16,6 +16,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -30,6 +32,8 @@ public class MainController {
     public Button btnFilterSongs;
     @FXML
     public TextField txtSearchFilter;
+    @FXML
+    public Button btnPlayPause;
     @FXML
     private Label lblCurrentSong;
     @FXML
@@ -56,7 +60,9 @@ public class MainController {
     private SongModel songModel;
     private MusicController musicController = new MusicController();
     private PlaylistModel playlistModel;
-
+    private final Image playImage = new Image(getClass().getResourceAsStream("/Images/play.png"));
+    private final Image pauseImage = new Image(getClass().getResourceAsStream("/Images/pause.png"));
+    private final ImageView playPauseView = new ImageView(playImage);
 
     public MainController(){
 
@@ -75,14 +81,24 @@ public class MainController {
         tblPlaylists.setItems(playlistModel.getPlaylistsAvailable());
         lstSongsOnPlaylist.setItems(songModel.getSongsOnAPlaylist());
 
-        //lisener til at tjekke efter dobbeltklik på en sang
+        playPauseView.setPreserveRatio(true);
+        playPauseView.setFitHeight(64);
+        btnPlayPause.setGraphic(playPauseView);
+
+        musicController.currentSongProperty().addListener((obs, old, song) ->
+                lblCurrentSong.setText(song.getTitle() + " - " + song.getArtist()));
+
+        musicController.playingProperty().addListener((obs, wasPlaying, isPlaying) ->
+                playPauseView.setImage(isPlaying ? pauseImage : playImage));
+
         tblAllSongs.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
                 if (selected != null) {
                     System.out.println("Selected: ");
                     System.out.println(selected);
-                    musicController.playSong(selected, lblCurrentSong);
+                    musicController.setPlaylist(
+                            tblAllSongs.getItems(),tblAllSongs.getSelectionModel().getSelectedIndex());
                 }
             }
         });
@@ -125,15 +141,21 @@ public class MainController {
 
     @FXML
     public void handlePlayNext(ActionEvent actionEvent){
+        musicController.playNext();
     }
     @FXML
     public void handlePlayPrevious(ActionEvent actionEvent){
+        musicController.playPrevious();
     }
     @FXML
     public void handlePlayPause(ActionEvent actionEvent){
+        musicController.togglePlayPause();
     }
     @FXML
     public void handleNewPlaylist(ActionEvent actionEvent) throws IOException {
+
+        // SETS NEW PLAYLIST STAGE
+
         FXMLLoader loader = new FXMLLoader(
                 HelloApplication.class.getResource("New/newplaylistdialog.fxml"));
         Parent root = loader.load();
@@ -154,6 +176,8 @@ public class MainController {
         //getter til valgt playliste
         Playlist selected = tblPlaylists.getSelectionModel().getSelectedItem();
         if (selected == null) return;
+
+        // SETS EDIT PLAYLIST STAGE
 
         FXMLLoader loader = new FXMLLoader(
                 HelloApplication.class.getResource("Edit/editplaylistdialog.fxml"));
@@ -179,6 +203,7 @@ public class MainController {
         Playlist selected = tblPlaylists.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
+        // SETS DELETE PLAYLIST STAGE
         FXMLLoader loader = new FXMLLoader(
                 HelloApplication.class.getResource("Delete/deleteplaylistdialog.fxml"));
         Parent root = loader.load();
@@ -220,18 +245,23 @@ public class MainController {
 
     @FXML
     public void handleNewSong(ActionEvent actionEvent) throws IOException {
-        // SETS NEW SONG STAGE.
-        Stage stage = new Stage();
-        Parent root = FXMLLoader.load(
-                Objects.requireNonNull(HelloApplication.class.getResource("New/newsongdialog.fxml")));
-        stage.setScene(new Scene(root));
-        stage.setTitle("Add New Song");
-        stage.initModality(Modality.WINDOW_MODAL);
-        stage.initOwner(
-                ((Node)actionEvent.getSource()).getScene().getWindow() );
-        stage.show();
 
-        tblAllSongs.refresh();
+        // SETS NEW SONG STAGE.
+         FXMLLoader loader = new FXMLLoader(
+                 HelloApplication.class.getResource("New/newsongdialog.fxml"));
+         Parent root = loader.load();
+
+         SongController songController = loader.getController();
+         songController.setSongModel(songModel);
+
+         Stage stage = new Stage();
+         stage.setScene(new Scene(root));
+         stage.setTitle("Add new song");
+         stage.initModality(Modality.WINDOW_MODAL);
+         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
+         stage.showAndWait();
+
+         tblAllSongs.refresh();
     }
 
     @FXML
@@ -239,6 +269,7 @@ public class MainController {
         Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
+        // SETS EDIT SONG STAGE
         FXMLLoader loader = new FXMLLoader(
                 HelloApplication.class.getResource("Edit/editsongdialog.fxml"));
         Parent root = loader.load();
@@ -261,6 +292,7 @@ public class MainController {
         Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
+        // SETS DELETE SONG STAGE
         FXMLLoader loader = new FXMLLoader(
                 HelloApplication.class.getResource("Delete/deletesongdialog.fxml"));
         Parent root = loader.load();
