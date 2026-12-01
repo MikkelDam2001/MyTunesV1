@@ -7,19 +7,19 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<DialogPane prefHeight="257.0" prefWidth="369.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sea.mytunesv1.GUI.PlaylistController">
+<DialogPane prefHeight="257.0" prefWidth="369.0" styleClass="anchor-pane" stylesheets="@../../../../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sea.mytunesv1.GUI.PlaylistController">
    <header>
-      <AnchorPane prefHeight="259.0" prefWidth="369.0">
+      <AnchorPane prefHeight="259.0" prefWidth="369.0" styleClass="anchor-pane">
          <children>
-            <Label fx:id="lblNewPlaylist" layoutX="13.0" layoutY="38.0" text="New playlist">
+            <Label fx:id="lblNewPlaylist" layoutX="13.0" layoutY="38.0" text="EDIT PLAYLIST">
                <font>
                   <Font size="20.0" />
                </font>
             </Label>
             <TextField fx:id="txtNameOfNewPlaylist" layoutX="98.0" layoutY="104.0" prefHeight="26.0" prefWidth="247.0" />
-            <Label fx:id="lblPlaylistName" layoutX="14.0" layoutY="109.0" text="Playlist name" />
-            <Button fx:id="btnSaveNewPlaylist" layoutX="291.0" layoutY="138.0" mnemonicParsing="false" onAction="#handleSaveNewPlaylist" text="Save" />
-            <Button fx:id="btnCancelNewPlaylist" layoutX="230.0" layoutY="138.0" mnemonicParsing="false" onAction="#handleCancelNewPlaylist" text="Cancel" />
+            <Label fx:id="lblPlaylistName" layoutX="13.0" layoutY="109.0" text="Playlist name" />
+            <Button fx:id="btnSaveNewPlaylist" layoutX="281.0" layoutY="140.0" mnemonicParsing="false" onAction="#handleSaveNewPlaylist" styleClass="primary" text="Save" />
+            <Button fx:id="btnCancelNewPlaylist" layoutX="200.0" layoutY="140.0" mnemonicParsing="false" onAction="#handleCancelNewPlaylist" styleClass="danger" text="Cancel" />
          </children>
       </AnchorPane>
    </header>
