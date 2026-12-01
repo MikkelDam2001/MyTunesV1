@@ -88,8 +88,10 @@ public class MainController {
 
         //listner på playlister, der ændre teksten på label Playlist Navn
         tblPlaylists.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
-            // newValue er den playlist, der er valgt
-            lblChosenPlaylist.setText(newValue.getName());
+            // newValue er den playlist, der er valgt, og køre kun så længe en playlist er valgt
+            if (newValue != null) {
+                lblChosenPlaylist.setText(newValue.getName());
+            }
         });
 
         // I initialize method
@@ -101,7 +103,7 @@ public class MainController {
 
         //setup colums i tableveiw til playlists
         colPlName.setCellValueFactory(new PropertyValueFactory<>("name"));
-        colPlNumOfSongs.setCellValueFactory(new PropertyValueFactory<>("number of songs"));
+        colPlNumOfSongs.setCellValueFactory(new PropertyValueFactory<>("songs"));
         colPlTime.setCellValueFactory(new PropertyValueFactory<>("time"));
 }
         private void displayError(Throwable t) {
