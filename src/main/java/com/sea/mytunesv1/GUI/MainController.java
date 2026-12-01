@@ -16,6 +16,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -30,6 +32,8 @@ public class MainController {
     public Button btnFilterSongs;
     @FXML
     public TextField txtSearchFilter;
+    @FXML
+    public Button btnPlayPause;
     @FXML
     private Label lblCurrentSong;
 
@@ -57,7 +61,9 @@ public class MainController {
     private SongModel songModel;
     private MusicController musicController = new MusicController();
     private PlaylistModel playlistModel;
-
+    private final Image playImage = new Image(getClass().getResourceAsStream("/Images/play.png"));
+    private final Image pauseImage = new Image(getClass().getResourceAsStream("/Images/pause.png"));
+    private final ImageView playPauseView = new ImageView(playImage);
 
     public MainController(){
 
@@ -71,9 +77,18 @@ public class MainController {
 
     }
 
+
+
     public void initialize()  {
         tblAllSongs.setItems(songModel.getSongsAvailable());
         tblPlaylists.setItems(playlistModel.getPlaylistsAvailable());
+
+        playPauseView.setPreserveRatio(true);
+        playPauseView.setFitHeight(64);
+        btnPlayPause.setGraphic(playPauseView);
+
+        musicController.playingProperty().addListener((obs, wasPlaying, isPlaying) ->
+                playPauseView.setImage(isPlaying ? pauseImage : playImage));
 
         tblAllSongs.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
@@ -113,6 +128,7 @@ public class MainController {
     }
     @FXML
     public void handlePlayPause(ActionEvent actionEvent){
+        musicController.togglePlayPause();
     }
     @FXML
     public void handleNewPlaylist(ActionEvent actionEvent) throws IOException {
