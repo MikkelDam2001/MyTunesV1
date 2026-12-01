@@ -43,7 +43,7 @@
          <children>
             <TextField layoutX="780.0" layoutY="13.0" promptText="Filter by title or artist" />
             <Button layoutX="952.0" layoutY="13.0" mnemonicParsing="false" text="Filter" />
-            <Button fx:id="btnPlayLast" contentDisplay="GRAPHIC_ONLY" layoutX="5.0" layoutY="25.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handlePlayPrevious" prefHeight="44.0" prefWidth="44.0" styleClass="icon-button" text="&lt;---">
+            <Button fx:id="btnPlayLast" contentDisplay="GRAPHIC_ONLY" layoutX="5.0" layoutY="13.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handlePlayPrevious" prefHeight="44.0" prefWidth="44.0" styleClass="icon-button" text="&lt;---">
                <graphic>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -51,8 +51,11 @@
                      </image>
                   </ImageView>
                </graphic></Button>
-            <Button fx:id="btnPlayPause" layoutX="55.0" layoutY="31.0" mnemonicParsing="false" onAction="#handlePlayPause" styleClass="primary" text="start/pause" />
-            <Button fx:id="btnPlayNext" contentDisplay="GRAPHIC_ONLY" layoutX="160.0" layoutY="25.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handlePlayNext" prefHeight="44.0" prefWidth="44.0" styleClass="icon-button" text="---&gt;">
+            <Button fx:id="btnPlayPause" contentDisplay="GRAPHIC_ONLY" layoutX="55.0" layoutY="4.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handlePlayPause" prefHeight="54.0" prefWidth="54.0" text="start/pause">
+               <graphic>
+                  <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true" />
+               </graphic></Button>
+            <Button fx:id="btnPlayNext" contentDisplay="GRAPHIC_ONLY" layoutX="125.0" layoutY="13.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handlePlayNext" prefHeight="44.0" prefWidth="44.0" styleClass="icon-button" text="---&gt;">
                <graphic>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -60,14 +63,14 @@
                      </image>
                   </ImageView>
                </graphic></Button>
-            <Slider fx:id="sldSongProgress" layoutX="435.0" layoutY="18.0" />
-            <Label fx:id="lblCurrentSong" layoutX="471.0" layoutY="37.0" text="current song" />
+            <Slider fx:id="sldSongProgress" layoutX="331.0" layoutY="22.0" prefWidth="350.0" />
+            <Label fx:id="lblCurrentSong" layoutX="471.0" layoutY="33.0" text="current song" />
          </children>
       </AnchorPane>
       <Label layoutX="14.0" layoutY="121.0" text="PLAYLISTS" />
       <Button fx:id="btnNewPlaylist" layoutX="14.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleNewPlaylist" text="New" />
-      <Button fx:id="btnEditPlaylist" layoutX="66.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleEditPlaylist" text="Edit" />
-      <Button fx:id="btnDeletePlaylist" layoutX="114.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleDeletePlaylist" styleClass="danger" text="Delete" />
+      <Button fx:id="btnEditPlaylist" layoutX="84.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleEditPlaylist" text="Edit" />
+      <Button fx:id="btnDeletePlaylist" layoutX="194.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleDeletePlaylist" styleClass="danger" text="Delete" />
       <Button fx:id="btnMoveUp" layoutX="282.0" layoutY="658.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleMoveUp" prefHeight="30.0" prefWidth="44.0">
          <graphic>
             <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
@@ -86,7 +89,7 @@
          </graphic></Button>
       <Button fx:id="btnDeleteSongOnPlaylist" layoutX="480.0" layoutY="659.0" mnemonicParsing="false" onAction="#handleDeleteSongOnPlaylist" styleClass="danger" text="Delete" />
       <Button fx:id="btnNewSong" layoutX="572.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleNewSong" text="New" />
-      <Button fx:id="btnEditSong" layoutX="626.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleEditSong" text="Edit" />
-      <Button fx:id="btnDeleteSong" layoutX="679.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleDeleteSong" styleClass="danger" text="Delete" />
+      <Button fx:id="btnEditSong" layoutX="642.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleEditSong" text="Edit" />
+      <Button fx:id="btnDeleteSong" layoutX="952.0" layoutY="658.0" mnemonicParsing="false" onAction="#handleDeleteSong" styleClass="danger" text="Delete" />
    </children>
 </AnchorPane>
