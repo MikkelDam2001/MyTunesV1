@@ -100,7 +100,8 @@ public class EditController {
     }
 
     public void setSelectedPlaylist(Playlist selected) {this.selectedPlaylist = selected;
-    txtNameOfNewPlaylist.setText(selected.getName());
+        //setter til at indsætte navnet af den valgte playliste i edit dialog.
+        txtNameOfNewPlaylist.setText(selected.getName());
     }
 }
 

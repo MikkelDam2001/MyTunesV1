@@ -36,15 +36,14 @@ public class MainController {
     public Button btnPlayPause;
     @FXML
     private Label lblCurrentSong;
-
+    @FXML
+    private Label lblChosenPlaylist;
     @FXML
     private TableView<Playlist> tblPlaylists;
     @FXML
     public TableView<Song> tblAllSongs;
     @FXML
     private ListView lstSongsOnPlaylist;
-    @FXML
-    private Label lblChosenPlaylist;
     @FXML
     private Button btnPlayNext, btnPlayLast,btnStartPause;
     @FXML
@@ -101,6 +100,14 @@ public class MainController {
             }
         });
 
+        //listner på playlister, der ændre teksten på label Playlist Navn
+        tblPlaylists.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
+            // newValue er den playlist, der er valgt, og køre kun så længe en playlist er valgt
+            if (newValue != null) {
+                lblChosenPlaylist.setText(newValue.getName());
+            }
+        });
+
         // I initialize method
 // setup columns i tableview til sange
         colTitle.setCellValueFactory(new PropertyValueFactory<>("title"));
@@ -110,7 +117,7 @@ public class MainController {
 
         //setup colums i tableveiw til playlists
         colPlName.setCellValueFactory(new PropertyValueFactory<>("name"));
-        colPlNumOfSongs.setCellValueFactory(new PropertyValueFactory<>("number of songs"));
+        colPlNumOfSongs.setCellValueFactory(new PropertyValueFactory<>("songs"));
         colPlTime.setCellValueFactory(new PropertyValueFactory<>("time"));
 }
         private void displayError(Throwable t) {
@@ -149,7 +156,7 @@ public class MainController {
     }
     @FXML
     public void handleEditPlaylist(ActionEvent actionEvent) throws IOException {
-
+        //getter til valgt playliste
         Playlist selected = tblPlaylists.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
