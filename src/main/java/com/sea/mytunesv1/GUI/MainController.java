@@ -74,6 +74,7 @@ public class MainController {
         tblAllSongs.setItems(songModel.getSongsAvailable());
         tblPlaylists.setItems(playlistModel.getPlaylistsAvailable());
 
+        //lisener til at tjekke efter dobbeltklik på en sang
         tblAllSongs.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
@@ -85,6 +86,7 @@ public class MainController {
             }
         });
 
+        //listner på playlister, der ændre teksten på label Playlist Navn
         tblPlaylists.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
             // newValue er den playlist, der er valgt
             lblChosenPlaylist.setText(newValue.getName());
@@ -137,7 +139,7 @@ public class MainController {
     }
     @FXML
     public void handleEditPlaylist(ActionEvent actionEvent) throws IOException {
-
+        //getter til valgt playliste
         Playlist selected = tblPlaylists.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
