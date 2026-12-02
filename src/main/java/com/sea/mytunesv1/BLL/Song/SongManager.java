@@ -1,6 +1,7 @@
 package com.sea.mytunesv1.BLL.Song;
 
 // Project imports
+import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.DAL.DB.SongDAO_DB;
 import com.sea.mytunesv1.DAL.DB.SongDAO_Mock;
@@ -39,5 +40,9 @@ public class SongManager {
 
     public void editSong (Song selectedSong) throws Exception{
         songDAO.editSong(selectedSong);
+    }
+
+    public List<Song> songsOnPlaylist (Playlist playlist) throws Exception {
+        return songDAO.getSongsOnPlaylist(playlist);
     }
 }

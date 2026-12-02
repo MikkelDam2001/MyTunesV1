@@ -40,6 +40,7 @@ public class EditController {
         txtTitle.setText(selectedSong.getTitle());
         txtArtist.setText(selectedSong.getArtist());
         txtFile.setText(selectedSong.getFilepath());
+
     }
 
     public void initialize() {
@@ -55,6 +56,7 @@ public class EditController {
         }
 
         ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
+
 
     }
 

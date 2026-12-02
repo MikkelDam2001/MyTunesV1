@@ -1,5 +1,6 @@
 package com.sea.mytunesv1.GUI.Model;
 
+import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.BLL.Song.SongManager;
 import com.sea.mytunesv1.DAL.Mp3MetadataReader;
@@ -16,6 +17,7 @@ public class SongModel {
     private FilteredList <Song> filteredList;
 
     private ObservableList <Song> songsAvailable;
+    private ObservableList <Song> songsOnAPlaylist;
 
     private SongManager songManager;
 
@@ -30,6 +32,7 @@ public class SongModel {
 
         songsAvailable = FXCollections.observableArrayList();
         songsAvailable.addAll(songManager.getAllSongs());
+        songsOnAPlaylist = FXCollections.observableArrayList();
         filteredList = new FilteredList<>(songsAvailable);
     }
 
@@ -63,6 +66,15 @@ public class SongModel {
         //songsAvailable.update(selectedSong);
     }
 
+    public void songsOnPlaylist(Playlist playlist) throws Exception{
+        List<Song> searchResults = songManager.songsOnPlaylist(playlist);
+        songsOnAPlaylist.clear();
+        songsOnAPlaylist.addAll(searchResults);
+    }
+
+    public ObservableList<Song> getSongsOnAPlaylist() {
+        return songsOnAPlaylist;
+    }
     public CompletableFuture<Integer> getSongDuration(File file) {
 
         // Sender MP3-filen videre til Mp3MetadataReader.
@@ -71,3 +83,4 @@ public class SongModel {
     }
 
 }
+
