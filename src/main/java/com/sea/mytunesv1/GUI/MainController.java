@@ -31,7 +31,7 @@ public class MainController {
     @FXML
     public Button btnFilterSongs;
     @FXML
-    public TextField txtSearchFilter;
+    public TextField txtSearchSongs;
     @FXML
     public Button btnPlayPause;
     @FXML
@@ -302,7 +302,10 @@ public class MainController {
     }
 
 
-    public void handleFilterSongs(ActionEvent actionEvent) {
+    public void handleFilterSongs(ActionEvent actionEvent) throws Exception {
+        String searchText = txtSearchSongs.getText();
+
+        songModel.searchSongs(searchText);
     }
 }
 

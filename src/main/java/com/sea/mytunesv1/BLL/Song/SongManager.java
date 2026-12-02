@@ -29,7 +29,7 @@ public class SongManager {
 
     public List<Song> searchSongs(String query) throws Exception {
         List<Song> allSongs = getAllSongs();
-        List<Song> searchResult = SongSearcher.search(allSongs, query);
+        List<Song> searchResult = songSearcher.search(allSongs, query);
         return searchResult;
     }
 

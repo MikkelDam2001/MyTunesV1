@@ -41,8 +41,8 @@
       <Label fx:id="lblTotalSongs" layoutX="963.0" layoutY="121.0" text="XX songs" />
       <AnchorPane layoutX="15.0" layoutY="14.0" prefHeight="90.0" prefWidth="1010.0">
          <children>
-            <TextField layoutX="765.0" layoutY="13.0" promptText="Filter by title or artist" />
-            <Button layoutX="944.0" layoutY="13.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="65.0" text="Filter" />
+            <TextField fx:id="txtSearchSongs" layoutX="765.0" layoutY="13.0" promptText="Filter by title or artist" />
+            <Button fx:id="btnFilterSongs" layoutX="944.0" layoutY="13.0" mnemonicParsing="false" onAction="#handleFilterSongs" prefHeight="31.0" prefWidth="65.0" text="Filter" />
             <Button fx:id="btnPlayLast" contentDisplay="GRAPHIC_ONLY" layoutX="5.0" layoutY="13.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handlePlayPrevious" prefHeight="44.0" prefWidth="44.0" styleClass="icon-button" text="&lt;---">
                <graphic>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
