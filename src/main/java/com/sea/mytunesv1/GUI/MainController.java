@@ -313,9 +313,24 @@ public class MainController {
 
 
     public void handleFilterSongs(ActionEvent actionEvent) throws Exception {
-        String searchText = txtSearchSongs.getText();
+        if (btnFilterSongs.getText().equals("Filter")) {
 
-        songModel.searchSongs(searchText);
+            String searchText = txtSearchSongs.getText();
+
+            songModel.searchSongs(searchText);
+
+            btnFilterSongs.setText("Clear");
+
+        } else {
+
+            txtSearchSongs.clear();
+
+            String searchText = txtSearchSongs.getText();
+
+            songModel.searchSongs(searchText);
+
+            btnFilterSongs.setText("Filter");
+        }
     }
 }
 
