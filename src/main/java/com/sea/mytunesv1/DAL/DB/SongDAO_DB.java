@@ -160,6 +160,21 @@ public class SongDAO_DB implements ISongDataAcces {
         return songsOnPlaylist;
     }
 
+    public void addSongToPlaylist(Song song,Playlist playlist) throws Exception {
+        String sql = "INSERT INTO Playlist_Songs(Playlist_Id, Song_Id) VALUES (?,?)";
+
+        // try-with-resources
+        try (Connection conn = dbConnector.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)){
+
+            // bind parameters til ?
+            stmt.setInt(1, playlist.getId());
+            stmt.setInt(2, song.getId());
+
+            // run the sql command
+            stmt.executeUpdate();
+        }
+    }
 
 
 

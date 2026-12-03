@@ -82,5 +82,10 @@ public class SongModel {
         return mp3MetadataReader.getDuration(file);
     }
 
+    public void addSongToPlaylist(Song song, Playlist playlist) throws Exception {
+        songManager.addSongToPlaylist(song, playlist);
+        songsOnAPlaylist.add(song);
+    }
+
 }
 

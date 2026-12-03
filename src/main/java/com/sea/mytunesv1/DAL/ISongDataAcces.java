@@ -12,7 +12,9 @@ public interface ISongDataAcces {
 
     void editSong(Song song) throws Exception;
 
-    void deleteSong (Song song) throws Exception;
+    void deleteSong(Song song) throws Exception;
 
     List<Song> getSongsOnPlaylist(Playlist playlist) throws Exception;
+
+    void addSongToPlaylist(Song song, Playlist playlist) throws Exception;
 }

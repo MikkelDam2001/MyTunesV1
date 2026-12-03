@@ -131,7 +131,16 @@ public class MainController {
         colPlName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colPlNumOfSongs.setCellValueFactory(new PropertyValueFactory<>("songs"));
         colPlTime.setCellValueFactory(new PropertyValueFactory<>("time"));
-}
+
+        //højreklik menu der skal vise playlister en sang kan tilføjes til.
+        ContextMenu songMenu = new ContextMenu();
+        //Menu elementer der kan vises ved højreklik
+        Menu addToPlaylistMenu = new Menu("Add to Playlist");
+        //tilføjer valgte emner til menuen
+        songMenu.getItems().add(addToPlaylistMenu);
+        //lader tabellen tilgå songMenu
+        tblAllSongs.setContextMenu(songMenu);
+    }
         private void displayError(Throwable t) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Something went wrong");

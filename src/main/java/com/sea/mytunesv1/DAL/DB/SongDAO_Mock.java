@@ -38,7 +38,13 @@ public class SongDAO_Mock implements ISongDataAcces {
     }
 
     @Override
+    public void addSongToPlaylist(Song song, Playlist playlist) throws Exception {
+
+    }
+
+    @Override
     public List<Song> getSongsOnPlaylist(Playlist playlist) throws Exception {
         return List.of();
     }
+
 }
