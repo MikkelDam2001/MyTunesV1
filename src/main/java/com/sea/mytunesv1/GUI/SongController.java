@@ -1,8 +1,10 @@
 package com.sea.mytunesv1.GUI;
 
-// Java FX imports
+// Project imports
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.GUI.Model.SongModel;
+
+// Java FX imports
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -15,8 +17,6 @@ import javafx.stage.Stage;
 
 // Java imports
 import java.io.File;
-import java.io.FileReader;
-import java.util.Locale;
 
 public class SongController {
 

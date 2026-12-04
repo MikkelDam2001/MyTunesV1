@@ -6,7 +6,6 @@ public class Playlist {
     private int songs;
     private int time;
 
-
     public Playlist(int id,String name, int songs, int time){
             this.name = name;
             this.songs = songs;

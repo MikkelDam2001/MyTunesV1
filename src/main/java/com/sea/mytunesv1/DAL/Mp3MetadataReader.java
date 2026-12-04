@@ -1,8 +1,10 @@
 package com.sea.mytunesv1.DAL;
 
+// JavaFX imports
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
+// Java imports
 import java.io.File;
 import java.util.concurrent.CompletableFuture;
 

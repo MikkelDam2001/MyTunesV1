@@ -6,7 +6,6 @@ import com.sea.mytunesv1.BE.Song;
 // Java imports
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class SongSearcher {
 

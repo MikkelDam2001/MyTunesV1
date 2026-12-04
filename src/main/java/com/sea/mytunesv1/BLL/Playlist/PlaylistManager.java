@@ -2,11 +2,8 @@ package com.sea.mytunesv1.BLL.Playlist;
 
 // Project imports
 import com.sea.mytunesv1.BE.Playlist;
-import com.sea.mytunesv1.BLL.Playlist.PlaylistSearcher;
 import com.sea.mytunesv1.DAL.DB.PlaylistDAO_DB;
-import com.sea.mytunesv1.DAL.DB.SongDAO_DB;
 import com.sea.mytunesv1.DAL.IPlaylistDataAcces;
-
 
 // Java imports
 import java.io.IOException;

@@ -1,9 +1,11 @@
 package com.sea.mytunesv1.DAL.DB;
 
+// Project imports
 import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.DAL.ISongDataAcces;
 
+// Java imports
 import java.io.IOException;
 import java.sql.*;
 import java.util.ArrayList;

@@ -1,8 +1,10 @@
 package com.sea.mytunesv1.DAL.DB;
 
+// SQL imports
 import com.microsoft.sqlserver.jdbc.SQLServerDataSource;
 import com.microsoft.sqlserver.jdbc.SQLServerException;
 
+// Java imports
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
