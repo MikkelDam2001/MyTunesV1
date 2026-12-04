@@ -8,6 +8,7 @@ import com.sea.mytunesv1.HelloApplication;
 import com.sea.mytunesv1.GUI.Model.PlaylistModel;
 
 // Java FX imports
+import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -52,8 +53,11 @@ public class MainController {
     private Button btnMoveUp,btnMoveDown, btnDeleteSongOnPlaylist;
     @FXML
     private Button btnNewSong,btnEditSong,btnDeleteSong;
+
     @FXML
-    public TableColumn colTitle, colArtist,colCategory, colTime;
+    public TableColumn<Song, String> colTitle, colArtist,colCategory, colTime;
+    //Song = every row holds a song object.. String = columns show text
+
     @FXML
     public TableColumn colPlName, colPlNumOfSongs,colPlTime;
 
@@ -125,7 +129,11 @@ public class MainController {
         colTitle.setCellValueFactory(new PropertyValueFactory<>("title"));
         colArtist.setCellValueFactory(new PropertyValueFactory<>("artist"));
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
-        colTime.setCellValueFactory(new PropertyValueFactory<>("time"));
+        //gui lstAllSongs shows minutes and seconds on a song
+        colTime.setCellValueFactory(cellData ->
+                new SimpleStringProperty(songModel.formatDuration(cellData.getValue().getTime())
+                )
+        );
 
         //setup colums i tableveiw til playlists
         colPlName.setCellValueFactory(new PropertyValueFactory<>("name"));
