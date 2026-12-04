@@ -45,4 +45,8 @@ public class SongManager {
     public List<Song> songsOnPlaylist (Playlist playlist) throws Exception {
         return songDAO.getSongsOnPlaylist(playlist);
     }
+
+    public void addSongToPlaylist (Song song,Playlist playlist) throws Exception {
+        songDAO.addSongToPlaylist(song, playlist);
+    }
 }

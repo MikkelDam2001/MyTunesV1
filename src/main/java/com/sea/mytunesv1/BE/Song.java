@@ -63,4 +63,10 @@ public class Song {
         this.filepath = filepath;
     }
 
+    //bruges til Listveiw Playlist_Songs, da Listveiw automatisk læser toString
+    @Override
+    public String toString() {
+        return title + " - " + artist;
+    }
+
 }
