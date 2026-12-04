@@ -75,6 +75,7 @@ public class SongModel {
     public ObservableList<Song> getSongsOnAPlaylist() {
         return songsOnAPlaylist;
     }
+
     public CompletableFuture<Integer> getSongDuration(File file) {
 
         // Sender MP3-filen videre til Mp3MetadataReader.
@@ -85,6 +86,16 @@ public class SongModel {
     public void addSongToPlaylist(Song song, Playlist playlist) throws Exception {
         songManager.addSongToPlaylist(song, playlist);
         songsOnAPlaylist.add(song);
+    }
+
+    //Used for showing song length in gui list of all songs
+    //used in MainController
+    public String formatDuration(int time) {
+
+        int minutes = time / 60;
+        int seconds = time % 60;
+
+        return String.format("%d:%02d", minutes, seconds);
     }
 
 }
