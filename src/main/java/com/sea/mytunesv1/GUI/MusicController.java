@@ -6,6 +6,8 @@ import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.ReadOnlyDoubleProperty;
+import javafx.beans.property.ReadOnlyDoubleWrapper;
 import javafx.scene.control.Label;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -21,6 +23,25 @@ public class MusicController {
     private MediaPlayer mediaPlayer;
     private List<Song> playlist = new ArrayList<>();
     private int currentIndex = -1;
+
+
+    private final ReadOnlyDoubleWrapper currentSeconds = new ReadOnlyDoubleWrapper(0);
+    private final ReadOnlyDoubleWrapper totalSeconds = new ReadOnlyDoubleWrapper(0);
+
+    public ReadOnlyDoubleProperty currentSecondsProperty(){
+        return currentSeconds.getReadOnlyProperty();
+    }
+
+    public ReadOnlyDoubleProperty totalSecondsProperty(){
+        return totalSeconds.getReadOnlyProperty();
+    }
+
+    public void seek(double seconds){
+        if (mediaPlayer != null){
+            mediaPlayer.seek(Duration.seconds(seconds));
+        }
+    }
+
 
     private final ReadOnlyObjectWrapper <Song> currentSong = new ReadOnlyObjectWrapper<>();
     private final ReadOnlyBooleanWrapper playing = new ReadOnlyBooleanWrapper(false);
@@ -52,11 +73,19 @@ public class MusicController {
                 mediaPlayer.dispose();
             }
             URL url = getClass().getResource("/SongFiles/" + song.getFilepath());
-            mediaPlayer = new MediaPlayer(new Media(url.toExternalForm()));
-            mediaPlayer.statusProperty().addListener((obs, oldS, newS) ->
+            MediaPlayer player = new MediaPlayer(new Media(url.toExternalForm()));
+            mediaPlayer = player;
+
+            currentSeconds.set(0);
+            totalSeconds.set(0);
+
+            player.setOnReady(() -> totalSeconds.set(player.getTotalDuration().toSeconds()));
+            player.currentTimeProperty().addListener((obs, oldT, newT) -> currentSeconds.set(newT.toSeconds()));
+
+            player.statusProperty().addListener((obs, oldS, newS) ->
                     playing.set(newS == MediaPlayer.Status.PLAYING));
-            mediaPlayer.setOnEndOfMedia(this::playNext);
-            mediaPlayer.play();
+            player.setOnEndOfMedia(this::playNext);
+            player.play();
             currentSong.set(song);
 
         } catch (Exception e) {
@@ -64,6 +93,7 @@ public class MusicController {
         }
     }
 
+    /*
     public void playSong(Song song, Label lblCurrentSong) {
         try {
             if (mediaPlayer != null) {
@@ -83,6 +113,7 @@ public class MusicController {
             e.printStackTrace();
         }
     }
+    */
 
     public void togglePlayPause(){
         if (mediaPlayer == null)
@@ -107,6 +138,6 @@ public class MusicController {
             mediaPlayer.seek(Duration.ZERO);
             return;
         }
-        playAt((currentIndex - 1 + playlist.size() % playlist.size()));
+        playAt((currentIndex - 1 + playlist.size()) % playlist.size());
     }
 }

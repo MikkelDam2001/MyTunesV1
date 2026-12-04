@@ -20,6 +20,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.application.Platform;
+import javafx.scene.Node;
+import java.util.Locale;
 
 // Java imports
 import java.io.Serial;
@@ -39,11 +42,15 @@ public class MainController {
     @FXML
     private Label lblChosenPlaylist;
     @FXML
+    private Label lblSongTime;
+    @FXML
     private TableView<Playlist> tblPlaylists;
     @FXML
     public TableView<Song> tblAllSongs;
     @FXML
     private ListView lstSongsOnPlaylist;
+    @FXML
+    private Slider sldSongProgress;
     @FXML
     private Button btnPlayNext, btnPlayLast,btnStartPause;
     @FXML
@@ -87,6 +94,38 @@ public class MainController {
 
         musicController.currentSongProperty().addListener((obs, old, song) ->
                 lblCurrentSong.setText(song.getTitle() + " - " + song.getArtist()));
+
+        musicController.totalSecondsProperty().addListener((obs, oldV, newV) ->
+                sldSongProgress.setMax(newV.doubleValue()));
+
+        musicController.currentSecondsProperty().addListener((obs, oldV, newV) -> {
+            if (!sldSongProgress.isValueChanging()) {
+                sldSongProgress.setValue(newV.doubleValue());
+            }
+        });
+
+        sldSongProgress.valueProperty().addListener((obs, oldV, newV) -> {
+            updateSliderColor();
+            updateTimeLabel();
+        });
+
+        sldSongProgress.maxProperty().addListener((obs, oldV, newV) -> {
+            updateSliderColor();
+            updateTimeLabel();
+        });
+
+        Platform.runLater(() -> {
+            updateSliderColor();
+            updateTimeLabel();
+        });
+
+        sldSongProgress.valueChangingProperty().addListener((obs, wasChanging, isChanging) -> {
+            if (!isChanging) {
+                musicController.seek(sldSongProgress.getValue());
+            }
+        });
+
+        sldSongProgress.setOnMouseReleased(e -> musicController.seek(sldSongProgress.getValue()));
 
         musicController.playingProperty().addListener((obs, wasPlaying, isPlaying) ->
                 playPauseView.setImage(isPlaying ? pauseImage : playImage));
@@ -148,6 +187,26 @@ public class MainController {
             alert.showAndWait();
         }
 
+        private String formatTime(double seconds) {
+        int total = (int) Math.max(0, seconds);
+        return String.format("%d:%02d", total / 60, total % 60);
+        }
+        private void updateTimeLabel(){
+        lblSongTime.setText(formatTime(sldSongProgress.getValue()) + " / " + formatTime(sldSongProgress.getMax()));
+        }
+
+        private void updateSliderColor(){
+        Node track = sldSongProgress.lookup(".track");
+        if (track == null)
+            return;
+
+        double max = sldSongProgress.getMax();
+        double pct = max >0 ? sldSongProgress.getValue() / max * 100 : 0;
+
+        track.setStyle(String.format(Locale.US,
+                "-fx-background-color: linear-gradient(to right, #1ED760 %.2f%%, #444444 %.2f%%);" +
+                         "fx-background-radius: 5;", pct, pct));
+        }
     @FXML
     public void handlePlayNext(ActionEvent actionEvent){
         musicController.playNext();
