@@ -134,11 +134,10 @@
 
 .table-cell {
     -fx-text-fill: #ffffff;
-    -fx-alignment: CENTER_LEFT;
+    -fx-alignment: CENTER;
     -fx-border-color: transparent;
 }
 
-/* Remove blue/white lines on selected rows and focused cells */
 .table-view,
 .list-view {
     -fx-focus-color: transparent;
@@ -240,3 +239,5 @@
     -fx-background-color: transparent;
     -fx-padding: 0;
 }
+
+
