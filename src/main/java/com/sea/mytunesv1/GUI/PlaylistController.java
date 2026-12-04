@@ -1,11 +1,10 @@
 package com.sea.mytunesv1.GUI;
 
-// Java FX imports
+// Project imports
 import com.sea.mytunesv1.BE.Playlist;
-import com.sea.mytunesv1.DAL.DB.PlaylistDAO_DB;
-import com.sea.mytunesv1.DAL.DB.SongDAO_Mock;
 import com.sea.mytunesv1.GUI.Model.PlaylistModel;
-import com.sea.mytunesv1.GUI.Model.SongModel;
+
+// Java FX imports
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;

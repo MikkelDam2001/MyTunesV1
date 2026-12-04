@@ -1,17 +1,19 @@
 package com.sea.mytunesv1.GUI;
 
-// JavaFX imports
+// Project imports
 import com.sea.mytunesv1.BE.Song;
+
+// JavaFX imports
 import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyDoubleProperty;
 import javafx.beans.property.ReadOnlyDoubleWrapper;
-import javafx.scene.control.Label;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
+
 // Java imports
 import java.net.URL;
 import java.util.ArrayList;

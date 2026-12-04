@@ -1,18 +1,21 @@
 package com.sea.mytunesv1.GUI;
 
+// Project imports
 import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.GUI.Model.PlaylistModel;
 import com.sea.mytunesv1.GUI.Model.SongModel;
+
+// JavaFX imports
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+// Java imports
 import java.io.File;
 
 public class EditController {
@@ -22,9 +25,8 @@ public class EditController {
     @FXML
     private ComboBox<String> cmbCategory;
     @FXML
-    private Button btnSaveSongEdit, btnCancelSongEdit;
-    @FXML
     private TextField txtNameOfNewPlaylist;
+
     private SongModel songModel;
     private Song selectedSong;
     private File selectedFile;
@@ -56,8 +58,6 @@ public class EditController {
         }
 
         ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
-
-
     }
 
     @FXML
@@ -100,10 +100,12 @@ public class EditController {
         }
     }
 
-    public void setPlaylistModel(PlaylistModel playlistModel) {this.playlistModel = playlistModel;
+    public void setPlaylistModel(PlaylistModel playlistModel) {
+        this.playlistModel = playlistModel;
     }
 
-    public void setSelectedPlaylist(Playlist selected) {this.selectedPlaylist = selected;
+    public void setSelectedPlaylist(Playlist selected) {
+        this.selectedPlaylist = selected;
         //setter til at indsætte navnet af den valgte playliste i edit dialog.
         txtNameOfNewPlaylist.setText(selected.getName());
     }
