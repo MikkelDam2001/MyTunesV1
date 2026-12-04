@@ -22,13 +22,12 @@ import javafx.scene.image.ImageView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.application.Platform;
-import javafx.scene.Node;
-import java.util.Locale;
 
 // Java imports
-import java.io.Serial;
 import java.util.Objects;
 import java.io.IOException;
+import java.util.Locale;
+
 
 public class MainController {
 
@@ -52,14 +51,11 @@ public class MainController {
     private ListView lstSongsOnPlaylist;
     @FXML
     private Slider sldSongProgress;
+
+    /* BLIVER MÅSKE BRUGT NÅR VI ADDER METHOD
     @FXML
-    private Button btnPlayNext, btnPlayLast,btnStartPause;
-    @FXML
-    private Button btnNewPlaylist,btnEditPlaylist,btnDeletePlaylist;
-    @FXML
-    private Button btnMoveUp,btnMoveDown, btnDeleteSongOnPlaylist;
-    @FXML
-    private Button btnNewSong,btnEditSong,btnDeleteSong;
+    private Button btnMoveUp, btnMoveDown, btnDeleteSongOnPlaylist;
+     */
 
     @FXML
     public TableColumn<Song, String> colTitle, colArtist,colCategory, colTime;

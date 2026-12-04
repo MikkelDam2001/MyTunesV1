@@ -1,10 +1,12 @@
 package com.sea.mytunesv1.GUI;
 
-// Java FX imports
+// Project imports
 import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.GUI.Model.PlaylistModel;
 import com.sea.mytunesv1.GUI.Model.SongModel;
+
+// Java FX imports
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -54,12 +56,12 @@ public class DeleteController {
         ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
     }
 
-
-
-    public void setPlaylistModel(PlaylistModel playlistModel) {this.playlistModel = playlistModel;
+    public void setPlaylistModel(PlaylistModel playlistModel) {
+        this.playlistModel = playlistModel;
     }
 
-    public void setSelectedPlaylist(Playlist selected) {this.selectedPlaylist = selected;
+    public void setSelectedPlaylist(Playlist selected) {
+        this.selectedPlaylist = selected;
     }
 
     //Her vil vi slette playlisten fra playlists listen.

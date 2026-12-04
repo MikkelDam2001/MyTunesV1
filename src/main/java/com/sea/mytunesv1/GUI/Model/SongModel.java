@@ -1,13 +1,17 @@
 package com.sea.mytunesv1.GUI.Model;
 
+// Project imports
 import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.BLL.Song.SongManager;
 import com.sea.mytunesv1.DAL.Mp3MetadataReader;
+
+// JavaFX imports
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 
+// Java imports
 import java.io.File;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
