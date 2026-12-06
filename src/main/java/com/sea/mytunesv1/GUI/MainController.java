@@ -48,7 +48,7 @@ public class MainController {
     @FXML
     public TableView<Song> tblAllSongs;
     @FXML
-    private ListView lstSongsOnPlaylist;
+    private ListView<Song> lstSongsOnPlaylist;
     @FXML
     private Slider sldSongProgress;
 
@@ -141,6 +141,16 @@ public class MainController {
                 }
             }
 
+        });
+
+        lstSongsOnPlaylist.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                Song selected = lstSongsOnPlaylist.getSelectionModel().getSelectedItem();
+                if (selected != null) {
+                    musicController.setPlaylist(
+                            lstSongsOnPlaylist.getItems(), lstSongsOnPlaylist.getSelectionModel().getSelectedIndex());
+                }
+            }
         });
 
         //listner på playlister, der ændre teksten på label Playlist Navn, og viser den valgte playliste
