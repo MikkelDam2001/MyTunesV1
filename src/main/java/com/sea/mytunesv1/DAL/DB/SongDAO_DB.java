@@ -112,17 +112,35 @@ public class SongDAO_DB implements ISongDataAcces {
 
     @Override
     public void deleteSong(Song song) throws Exception {
-        String sql = "DELETE FROM Song WHERE Id = ?";
 
-        // try-with-resources
-        try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)){
+        String sqlPlaylist = "DELETE FROM Playlist_Songs WHERE Song_Id = ?";
+        String sqlSong = "DELETE FROM Song WHERE Id = ?";
 
-            // bind parameters til ?
-            stmt.setInt(1, song.getId());
+        try (Connection conn = dbConnector.getConnection()) {
 
-            // run the sql command
-            stmt.executeUpdate();
+            // Start transaction
+            conn.setAutoCommit(false);
+
+            try {
+                // Remove song from all playlists
+                try (PreparedStatement stmt = conn.prepareStatement(sqlPlaylist)) {
+                    stmt.setInt(1, song.getId());
+                    stmt.executeUpdate();
+                }
+
+                // Delete song itself
+                try (PreparedStatement stmt = conn.prepareStatement(sqlSong)) {
+                    stmt.setInt(1, song.getId());
+                    stmt.executeUpdate();
+                }
+
+                // Save changes
+                conn.commit();
+
+            } catch (Exception e) {
+                conn.rollback();
+                throw e;
+            }
         }
     }
     @Override

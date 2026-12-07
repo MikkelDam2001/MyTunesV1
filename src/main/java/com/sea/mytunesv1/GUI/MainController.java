@@ -413,7 +413,7 @@ public class MainController {
         tblAllSongs.refresh();
     }
     @FXML
-    public void handleDeleteSong(ActionEvent actionEvent) throws IOException {
+    public void handleDeleteSong(ActionEvent actionEvent) throws Exception {
         Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
@@ -433,7 +433,17 @@ public class MainController {
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
 
+        // Refresh tables and lists
         tblAllSongs.refresh();
+        tblPlaylists.refresh();
+        lstSongsOnPlaylist.refresh();
+
+        //her genindlæser man sangene og opdatere playlistens liste med det samme, så man kan se de opdaterede sange...
+        Playlist selectedPlaylist = tblPlaylists.getSelectionModel().getSelectedItem();
+
+        if (selectedPlaylist != null) {
+            songModel.songsOnPlaylist(selectedPlaylist);
+        }
     }
 
 
