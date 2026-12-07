@@ -181,17 +181,7 @@ public class SongDAO_DB implements ISongDataAcces {
     @Override
     public void removeSongFromPlaylist(Song song, Playlist playlist) throws Exception {
         String sql = "DELETE FROM Playlist_Songs WHERE Playlist_Id = ? AND Song_Id = ?";
-    public int getPlaylistDuration(Playlist playlist) throws Exception {
-        int totalTime = 0;
 
-        List<Song> songs = getSongsOnPlaylist(playlist);
-
-        for (Song song : songs) {
-            totalTime += song.getTime();
-        }
-
-        return totalTime;
-    }
 
         // try-with-resources
         try (Connection conn = dbConnector.getConnection();
@@ -205,4 +195,16 @@ public class SongDAO_DB implements ISongDataAcces {
             stmt.executeUpdate();
         }
     }
+    public int getPlaylistDuration(Playlist playlist) throws Exception {
+        int totalTime = 0;
+
+        List<Song> songs = getSongsOnPlaylist(playlist);
+
+        for (Song song : songs) {
+            totalTime += song.getTime();
+        }
+
+        return totalTime;
+    }
+
 }
