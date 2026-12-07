@@ -2,6 +2,7 @@ package com.sea.mytunesv1.GUI;
 
 // Project imports
 import com.sea.mytunesv1.BE.Playlist;
+import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.GUI.Model.PlaylistModel;
 
 // Java FX imports
@@ -13,6 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import java.util.List;
 
 
 public class PlaylistController {
@@ -21,6 +23,7 @@ public class PlaylistController {
     @FXML
     private TextField txtNameOfNewPlaylist;
     private PlaylistModel playlistModel;
+
 
 
     public void setPlaylistModel(PlaylistModel playlistModel) {

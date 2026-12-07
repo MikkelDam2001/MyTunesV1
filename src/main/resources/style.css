@@ -240,4 +240,41 @@
     -fx-padding: 0;
 }
 
+.context-menu {
+    -fx-background-color: #181818;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: #2a2a2a;
+    -fx-border-radius: 6;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 10, 0 , 0, 2);
+}
+
+.context-menu .menu-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4;
+    -fx-padding: 8 14 8 14;
+}
+
+.context-menu .menu-item .label {
+    -fx-text-fill: white;
+    -fx-font-size: 14;
+}
+
+.context-menu .menu-item:focused {
+    -fx-background-color: #2a2a2a;
+}
+
+.context-menu .menu-item:focused .label {
+    -fx-text-fill: #1DB954;
+}
+
+.context-menu .menu-item > .right-container > .arrow{
+    -fx-background-color: white;
+}
+
+.context-menu .menu-item:focused > .right-container > .arrow{
+    -fx-background-color: #1DB954;
+}
+
 

@@ -49,8 +49,12 @@ public class SongManager {
         songDAO.addSongToPlaylist(song, playlist);
     }
 
+
     public void removeSongFromPlaylist (Song song,Playlist playlist) throws Exception{
         songDAO.removeSongFromPlaylist(song,playlist);
     }
 
+    public void moveSongOnPlaylist(Playlist playlist, Song a, Song b) throws Exception {
+        songDAO.swapSongPosition(playlist, a, b);
+    }
 }

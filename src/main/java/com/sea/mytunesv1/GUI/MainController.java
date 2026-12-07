@@ -345,11 +345,28 @@ public class MainController {
 
 
     }
-    @FXML
-    public void handleMoveUp(ActionEvent actionEvent) {
+
+    private void moveSelectedSong(int step){
+        int index = lstSongsOnPlaylist.getSelectionModel().getSelectedIndex();
+        Playlist playlist = tblPlaylists.getSelectionModel().getSelectedItem();
+        if (index < 0 || playlist == null)
+            return;
+
+        try {
+            if (songModel.moveSongOnPlaylist(playlist, index, index + step)) {
+                lstSongsOnPlaylist.getSelectionModel().select(index + step);
+            }
+        } catch (Exception err) {
+            displayError(err);
+        }
     }
     @FXML
-    public void handleMoveDown(ActionEvent actionEvent) {
+    private void handleMoveUp(ActionEvent actionEvent) {
+        moveSelectedSong(-1);
+    }
+    @FXML
+    private void handleMoveDown(ActionEvent actionEvent) {
+        moveSelectedSong(1);
     }
     @FXML
     public void handleDeleteSongOnPlaylist(ActionEvent actionEvent) throws IOException {

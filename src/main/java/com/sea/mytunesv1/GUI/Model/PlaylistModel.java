@@ -2,6 +2,7 @@ package com.sea.mytunesv1.GUI.Model;
 
 // Project imports
 import com.sea.mytunesv1.BE.Playlist;
+import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.BLL.Playlist.PlaylistManager;
 
 // JavaFX imports
@@ -15,7 +16,7 @@ import java.util.List;
 
 public class PlaylistModel {
 
-    private ObservableList <Playlist> playlistsAvailable;
+    private ObservableList<Playlist> playlistsAvailable;
     private PlaylistManager playlistManager;
     private SongDAO_DB songDAO;
 

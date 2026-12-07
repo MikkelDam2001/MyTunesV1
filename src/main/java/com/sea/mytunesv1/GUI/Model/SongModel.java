@@ -108,6 +108,19 @@ public class SongModel {
 
         return String.format("%d:%02d", minutes, seconds);
     }
+    public boolean moveSongOnPlaylist(Playlist playlist, int from, int to)throws Exception{
+        ObservableList<Song> songs = getSongsOnAPlaylist();
+
+        if (from == to || from < 0 || to < 0 || from >= songs.size() || to >= songs.size()){
+            return false;
+        }
+
+        songManager.moveSongOnPlaylist(playlist, songs.get(from), songs.get(to));
+
+        Song song = songs.remove(from);
+        songs.add(to, song);
+        return true;
+    }
 
 }
 
