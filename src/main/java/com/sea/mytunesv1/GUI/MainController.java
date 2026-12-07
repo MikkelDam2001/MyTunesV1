@@ -392,6 +392,8 @@ public class MainController {
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
 
+        tblPlaylists.refresh();
+
     }
 
 
