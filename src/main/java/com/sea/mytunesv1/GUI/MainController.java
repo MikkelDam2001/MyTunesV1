@@ -48,7 +48,7 @@ public class MainController {
     @FXML
     public TableView<Song> tblAllSongs;
     @FXML
-    private ListView lstSongsOnPlaylist;
+    private ListView<Song> lstSongsOnPlaylist;
     @FXML
     private Slider sldSongProgress;
 
@@ -140,6 +140,17 @@ public class MainController {
                             tblAllSongs.getItems(),tblAllSongs.getSelectionModel().getSelectedIndex());
                 }
             }
+
+        });
+
+        lstSongsOnPlaylist.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                Song selected = lstSongsOnPlaylist.getSelectionModel().getSelectedItem();
+                if (selected != null) {
+                    musicController.setPlaylist(
+                            lstSongsOnPlaylist.getItems(), lstSongsOnPlaylist.getSelectionModel().getSelectedIndex());
+                }
+            }
         });
 
         //listner på playlister, der ændre teksten på label Playlist Navn, og viser den valgte playliste
@@ -183,6 +194,26 @@ public class MainController {
         songMenu.getItems().add(addToPlaylistMenu);
         //lader tabellen tilgå songMenu
         tblAllSongs.setContextMenu(songMenu);
+        //clear addToPlaylist så den bliver fyldt ud hver gang den åbnes
+        songMenu.setOnShowing(event -> {
+            addToPlaylistMenu.getItems().clear();
+            for (Playlist playlist : playlistModel.getPlaylistsAvailable() ) {
+                MenuItem item = new MenuItem(playlist.getName());
+                item.setOnAction(e ->{
+                        Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
+                if (selected == null) return;
+                    try {
+                        songModel.addSongToPlaylist(selected, playlist);
+                    }
+                    catch (Exception ex) {
+                        displayError(ex);
+                        ex.printStackTrace();
+                    }
+                });
+
+                addToPlaylistMenu.getItems().add(item);
+            }
+        });
     }
         private void displayError(Throwable t) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
