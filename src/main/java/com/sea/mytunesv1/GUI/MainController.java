@@ -324,7 +324,9 @@ public class MainController {
         stage.showAndWait();
 
         //clear songsOnAPlaylist så den slettede playlist ikke vises
-        songModel.getSongsOnAPlaylist().clear();
+        if (playlistModel.getPlaylistsAvailable().contains(selected) != true) {
+            songModel.getSongsOnAPlaylist().clear();
+        }
 
 
     }
