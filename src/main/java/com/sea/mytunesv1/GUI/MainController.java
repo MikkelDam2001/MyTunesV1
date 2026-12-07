@@ -142,7 +142,7 @@ public class MainController {
             }
 
         });
-
+        //afspil fra en playlist
         lstSongsOnPlaylist.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 Song selected = lstSongsOnPlaylist.getSelectionModel().getSelectedItem();
@@ -186,6 +186,7 @@ public class MainController {
         colPlNumOfSongs.setCellValueFactory(new PropertyValueFactory<>("songs"));
         colPlTime.setCellValueFactory(new PropertyValueFactory<>("time"));
 
+        //højrekilk menu
         //højreklik menu der skal vise playlister en sang kan tilføjes til.
         ContextMenu songMenu = new ContextMenu();
         //Menu elementer der kan vises ved højreklik
@@ -321,6 +322,12 @@ public class MainController {
         stage.initModality(Modality.WINDOW_MODAL);
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
+
+        //clear songsOnAPlaylist så den slettede playlist ikke vises
+        if (playlistModel.getPlaylistsAvailable().contains(selected) != true) {
+            songModel.getSongsOnAPlaylist().clear();
+        }
+
 
     }
     @FXML
