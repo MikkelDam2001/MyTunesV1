@@ -19,4 +19,6 @@ public interface ISongDataAcces {
     List<Song> getSongsOnPlaylist(Playlist playlist) throws Exception;
 
     void addSongToPlaylist(Song song, Playlist playlist) throws Exception;
+
+    void removeSongFromPlaylist(Song song, Playlist playlist) throws Exception;
 }

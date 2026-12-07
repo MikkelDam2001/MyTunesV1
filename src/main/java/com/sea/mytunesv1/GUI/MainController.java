@@ -338,8 +338,8 @@ public class MainController {
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
 
-        //clear songsOnAPlaylist så den slettede playlist ikke vises
-        if (playlistModel.getPlaylistsAvailable().contains(selected) != true) {
+        //clear songsOnAPlaylist så den slettede playlist ikke vises, kun hvis den faktisk slettes.
+        if (!playlistModel.getPlaylistsAvailable().contains(selected)) {
             songModel.getSongsOnAPlaylist().clear();
         }
 
@@ -354,17 +354,27 @@ public class MainController {
     @FXML
     public void handleDeleteSongOnPlaylist(ActionEvent actionEvent) throws IOException {
         // TJEK OP PÅ EVT SPAGHETTI KODE SENERE.
-        Stage stage = new Stage();
-        Parent root = FXMLLoader.load(
-                Objects.requireNonNull(HelloApplication.class.getResource("Delete/deletesongonplaylistdialog.fxml")));
-        stage.setScene(new Scene(root));
-        stage.setTitle("Delete Song on Playlist");
-        stage.initModality(Modality.WINDOW_MODAL);
-        stage.initOwner(
-                ((Node)actionEvent.getSource()).getScene().getWindow() );
-        stage.show();
+        Playlist selectedPlaylist = tblPlaylists.getSelectionModel().getSelectedItem();
+        Song selectedSong = lstSongsOnPlaylist.getSelectionModel().getSelectedItem();
+        if (selectedPlaylist == null||selectedSong == null) return;
 
-        tblPlaylists.refresh();
+        // Sætter delete song on playlist stage
+        FXMLLoader loader = new FXMLLoader(
+                HelloApplication.class.getResource("Delete/deletesongonplaylistdialog.fxml"));
+        Parent root = loader.load();
+
+        DeleteController deleteController = loader.getController();
+        deleteController.setSongModel(songModel);
+        deleteController.setSelectedPlaylist(selectedPlaylist);
+        deleteController.setSelectedSong(selectedSong);
+
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Delete song from playlist");
+        stage.initModality(Modality.WINDOW_MODAL);
+        stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
+        stage.showAndWait();
+
     }
 
 
