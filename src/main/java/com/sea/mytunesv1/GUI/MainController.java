@@ -62,7 +62,7 @@ public class MainController {
     //Song = every row holds a song object.. String = columns show text
 
     @FXML
-    public TableColumn colPlName, colPlNumOfSongs,colPlTime;
+    public TableColumn<Playlist, String> colPlName, colPlNumOfSongs,colPlTime;
 
     private SongModel songModel;
     private MusicController musicController = new MusicController();
@@ -184,7 +184,19 @@ public class MainController {
         //setup colums i tableveiw til playlists
         colPlName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colPlNumOfSongs.setCellValueFactory(new PropertyValueFactory<>("songs"));
-        colPlTime.setCellValueFactory(new PropertyValueFactory<>("time"));
+        colPlTime.setCellValueFactory(cellData ->
+                {
+                    try {
+                        return new SimpleStringProperty(
+                                songModel.formatDuration(
+                                        playlistModel.getPlaylistDuration(cellData.getValue())
+                                )
+                        );
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+        );
 
         //højrekilk menu
         //højreklik menu der skal vise playlister en sang kan tilføjes til.
@@ -205,6 +217,9 @@ public class MainController {
                 if (selected == null) return;
                     try {
                         songModel.addSongToPlaylist(selected, playlist);
+
+                        // Update playlist table
+                        tblPlaylists.refresh();
                     }
                     catch (Exception ex) {
                         displayError(ex);
