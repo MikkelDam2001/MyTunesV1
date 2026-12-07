@@ -5,6 +5,8 @@ import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BLL.Playlist.PlaylistManager;
 
 // JavaFX imports
+import com.sea.mytunesv1.DAL.DB.PlaylistDAO_DB;
+import com.sea.mytunesv1.DAL.DB.SongDAO_DB;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -15,11 +17,13 @@ public class PlaylistModel {
 
     private ObservableList <Playlist> playlistsAvailable;
     private PlaylistManager playlistManager;
+    private SongDAO_DB songDAO;
 
     public PlaylistModel() throws Exception {
         playlistManager = new PlaylistManager();
         playlistsAvailable = FXCollections.observableArrayList();
         playlistsAvailable.addAll(playlistManager.getAllPlaylists());
+        songDAO = new SongDAO_DB();
     }
 
 
@@ -49,5 +53,9 @@ public class PlaylistModel {
 
         //remove from observable list (and UI)
         playlistsAvailable.remove(selectedPlaylist);
+    }
+
+    public int getPlaylistDuration(Playlist playlist) throws Exception {
+        return songDAO.getPlaylistDuration(playlist);
     }
 }

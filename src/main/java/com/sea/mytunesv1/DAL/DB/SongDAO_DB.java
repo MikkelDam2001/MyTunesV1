@@ -178,6 +178,17 @@ public class SongDAO_DB implements ISongDataAcces {
         }
     }
 
+    public int getPlaylistDuration(Playlist playlist) throws Exception {
+        int totalTime = 0;
+
+        List<Song> songs = getSongsOnPlaylist(playlist);
+
+        for (Song song : songs) {
+            totalTime += song.getTime();
+        }
+
+        return totalTime;
+    }
 
 
 }
