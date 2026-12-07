@@ -8,7 +8,9 @@ import com.sea.mytunesv1.HelloApplication;
 import com.sea.mytunesv1.GUI.Model.PlaylistModel;
 
 // Java FX imports
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -24,6 +26,7 @@ import javafx.stage.Stage;
 import javafx.application.Platform;
 
 // Java imports
+import java.util.List;
 import java.util.Objects;
 import java.io.IOException;
 import java.util.Locale;
@@ -43,6 +46,8 @@ public class MainController {
     private Label lblChosenPlaylist;
     @FXML
     private Label lblSongTime;
+    @FXML
+    private Label lblTotalSongs;
     @FXML
     private TableView<Playlist> tblPlaylists;
     @FXML
@@ -80,13 +85,17 @@ public class MainController {
             displayError(e);
             e.printStackTrace();
         }
-
     }
 
     public void initialize()  {
         tblAllSongs.setItems(songModel.getSongsAvailable());
+
         tblPlaylists.setItems(playlistModel.getPlaylistsAvailable());
+
         lstSongsOnPlaylist.setItems(songModel.getSongsOnAPlaylist());
+
+        lblTotalSongs.textProperty().bind(
+                Bindings.size(tblAllSongs.getItems()).asString().concat(" Songs"));
 
         playPauseView.setPreserveRatio(true);
         playPauseView.setFitHeight(64);
