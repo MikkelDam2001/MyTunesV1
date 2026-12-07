@@ -57,11 +57,11 @@ public class SongDAO_DB implements ISongDataAcces {
             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
             // Bind parameters
-            stmt.setString(1,newSong.getTitle());
-            stmt.setString(2,newSong.getArtist());
-            stmt.setString(3,newSong.getCategory());
-            stmt.setInt(4,newSong.getTime());
-            stmt.setString(5,newSong.getFilepath());
+            stmt.setString(1, newSong.getTitle());
+            stmt.setString(2, newSong.getArtist());
+            stmt.setString(3, newSong.getCategory());
+            stmt.setInt(4, newSong.getTime());
+            stmt.setString(5, newSong.getFilepath());
 
 
             // Run the specified SQL statement
@@ -79,9 +79,7 @@ public class SongDAO_DB implements ISongDataAcces {
             Song createdSong = new Song(id, newSong.getTitle(), newSong.getArtist(), newSong.getCategory(), newSong.getTime(), newSong.getFilepath());
 
             return createdSong;
-        }
-        catch (SQLException ex)
-        {
+        } catch (SQLException ex) {
             ex.printStackTrace();
             throw new Exception("Could not create song", ex);
         }
@@ -93,7 +91,7 @@ public class SongDAO_DB implements ISongDataAcces {
 
         // try-with-resources
         try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)){
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             // bind parameters til ?
             stmt.setString(1, song.getTitle());
@@ -116,7 +114,7 @@ public class SongDAO_DB implements ISongDataAcces {
 
         // try-with-resources
         try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)){
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             // bind parameters til ?
             stmt.setInt(1, song.getId());
@@ -125,13 +123,15 @@ public class SongDAO_DB implements ISongDataAcces {
             stmt.executeUpdate();
         }
     }
+
     @Override
     public List<Song> getSongsOnPlaylist(Playlist playlist) throws Exception {
         List<Song> songsOnPlaylist = new ArrayList<>();
         String sql = "SELECT Song.Time,Song.Title,Song.Artist,Song.Category,Song.FilePath,Song.Id\n" +
                 "FROM Song\n" +
                 "JOIN Playlist_Songs ON Song.Id= Playlist_Songs.Song_Id\n" +
-                "WHERE Playlist_Songs.Playlist_Id = ?;";
+                "WHERE Playlist_Songs.Playlist_Id = ?\n" +
+                "ORDER BY Playlist_Songs.Position";
 
 
         // get data from db
@@ -161,23 +161,52 @@ public class SongDAO_DB implements ISongDataAcces {
 
         return songsOnPlaylist;
     }
-
-    public void addSongToPlaylist(Song song,Playlist playlist) throws Exception {
-        String sql = "INSERT INTO Playlist_Songs(Playlist_Id, Song_Id) VALUES (?,?)";
+    @Override
+    public void addSongToPlaylist(Song song, Playlist playlist) throws Exception {
+        String sql = "INSERT INTO Playlist_Songs (Playlist_Id, Song_Id, Position) "
+                + "VALUES (?, ?, (SELECT COALESCE(MAX(Position), -1) + 1 "
+                + "FROM Playlist_Songs WHERE Playlist_Id = ?))";
 
         // try-with-resources
         try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)){
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             // bind parameters til ?
             stmt.setInt(1, playlist.getId());
             stmt.setInt(2, song.getId());
+            stmt.setInt(3, playlist.getId());
 
             // run the sql command
             stmt.executeUpdate();
         }
     }
 
+    @Override
+    public void swapSongPosition(Playlist playlist, Song a, Song b) throws Exception {
+        String sql = "UPDATE Playlist_Songs SET Position = CASE Song_Id "
+                + "WHEN ? THEN (SELECT Position FROM Playlist_Songs WHERE Playlist_Id = ? AND Song_Id = ?) "
+                + "WHEN ? THEN (SELECT Position FROM Playlist_Songs WHERE Playlist_Id = ? AND Song_Id = ?) "
+                + "END "
+                + "WHERE Playlist_Id = ? AND Song_Id IN (?, ?) ";
 
+        try
+            (Connection conn = dbConnector.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-}
+                stmt.setInt(1, a.getId());
+                stmt.setInt(2, playlist.getId());
+                stmt.setInt(3, b.getId());
+                stmt.setInt(4, b.getId());
+                stmt.setInt(5, playlist.getId());
+                stmt.setInt(6, a.getId());
+                stmt.setInt(7, playlist.getId());
+                stmt.setInt(8, a.getId());
+                stmt.setInt(9, b.getId());
+
+                stmt.executeUpdate();
+
+            }
+        }
+
+    }
+
