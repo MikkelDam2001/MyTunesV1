@@ -110,17 +110,35 @@ public class SongDAO_DB implements ISongDataAcces {
 
     @Override
     public void deleteSong(Song song) throws Exception {
-        String sql = "DELETE FROM Song WHERE Id = ?";
 
-        // try-with-resources
-        try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+        String sqlPlaylist = "DELETE FROM Playlist_Songs WHERE Song_Id = ?";
+        String sqlSong = "DELETE FROM Song WHERE Id = ?";
 
-            // bind parameters til ?
-            stmt.setInt(1, song.getId());
+        try (Connection conn = dbConnector.getConnection()) {
 
-            // run the sql command
-            stmt.executeUpdate();
+            // Start transaction
+            conn.setAutoCommit(false);
+
+            try {
+                // Remove song from all playlists
+                try (PreparedStatement stmt = conn.prepareStatement(sqlPlaylist)) {
+                    stmt.setInt(1, song.getId());
+                    stmt.executeUpdate();
+                }
+
+                // Delete song itself
+                try (PreparedStatement stmt = conn.prepareStatement(sqlSong)) {
+                    stmt.setInt(1, song.getId());
+                    stmt.executeUpdate();
+                }
+
+                // Save changes
+                conn.commit();
+
+            } catch (Exception e) {
+                conn.rollback();
+                throw e;
+            }
         }
     }
 
@@ -179,6 +197,35 @@ public class SongDAO_DB implements ISongDataAcces {
             // run the sql command
             stmt.executeUpdate();
         }
+    }
+
+    @Override
+    public void removeSongFromPlaylist(Song song, Playlist playlist) throws Exception {
+        String sql = "DELETE FROM Playlist_Songs WHERE Playlist_Id = ? AND Song_Id = ?";
+
+
+        // try-with-resources
+        try (Connection conn = dbConnector.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            // bind parameters til ?
+            stmt.setInt(1, playlist.getId());
+            stmt.setInt(2, song.getId());
+
+            // run the sql command
+            stmt.executeUpdate();
+        }
+    }
+    public int getPlaylistDuration(Playlist playlist) throws Exception {
+        int totalTime = 0;
+
+        List<Song> songs = getSongsOnPlaylist(playlist);
+
+        for (Song song : songs) {
+            totalTime += song.getTime();
+        }
+
+        return totalTime;
     }
 
     @Override

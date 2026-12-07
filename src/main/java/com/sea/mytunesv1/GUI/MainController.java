@@ -62,7 +62,7 @@ public class MainController {
     //Song = every row holds a song object.. String = columns show text
 
     @FXML
-    public TableColumn colPlName, colPlNumOfSongs,colPlTime;
+    public TableColumn<Playlist, String> colPlName, colPlNumOfSongs,colPlTime;
 
     private SongModel songModel;
     private MusicController musicController = new MusicController();
@@ -142,7 +142,7 @@ public class MainController {
             }
 
         });
-
+        //afspil fra en playlist
         lstSongsOnPlaylist.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 Song selected = lstSongsOnPlaylist.getSelectionModel().getSelectedItem();
@@ -184,8 +184,21 @@ public class MainController {
         //setup colums i tableveiw til playlists
         colPlName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colPlNumOfSongs.setCellValueFactory(new PropertyValueFactory<>("songs"));
-        colPlTime.setCellValueFactory(new PropertyValueFactory<>("time"));
+        colPlTime.setCellValueFactory(cellData ->
+                {
+                    try {
+                        return new SimpleStringProperty(
+                                songModel.formatDuration(
+                                        playlistModel.getPlaylistDuration(cellData.getValue())
+                                )
+                        );
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+        );
 
+        //højrekilk menu
         //højreklik menu der skal vise playlister en sang kan tilføjes til.
         ContextMenu songMenu = new ContextMenu();
         //Menu elementer der kan vises ved højreklik
@@ -204,6 +217,9 @@ public class MainController {
                 if (selected == null) return;
                     try {
                         songModel.addSongToPlaylist(selected, playlist);
+
+                        // Update playlist table
+                        tblPlaylists.refresh();
                     }
                     catch (Exception ex) {
                         displayError(ex);
@@ -322,6 +338,12 @@ public class MainController {
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
 
+        //clear songsOnAPlaylist så den slettede playlist ikke vises, kun hvis den faktisk slettes.
+        if (!playlistModel.getPlaylistsAvailable().contains(selected)) {
+            songModel.getSongsOnAPlaylist().clear();
+        }
+
+
     }
 
     private void moveSelectedSong(int step){
@@ -349,17 +371,27 @@ public class MainController {
     @FXML
     public void handleDeleteSongOnPlaylist(ActionEvent actionEvent) throws IOException {
         // TJEK OP PÅ EVT SPAGHETTI KODE SENERE.
-        Stage stage = new Stage();
-        Parent root = FXMLLoader.load(
-                Objects.requireNonNull(HelloApplication.class.getResource("Delete/deletesongonplaylistdialog.fxml")));
-        stage.setScene(new Scene(root));
-        stage.setTitle("Delete Song on Playlist");
-        stage.initModality(Modality.WINDOW_MODAL);
-        stage.initOwner(
-                ((Node)actionEvent.getSource()).getScene().getWindow() );
-        stage.show();
+        Playlist selectedPlaylist = tblPlaylists.getSelectionModel().getSelectedItem();
+        Song selectedSong = lstSongsOnPlaylist.getSelectionModel().getSelectedItem();
+        if (selectedPlaylist == null||selectedSong == null) return;
 
-        tblPlaylists.refresh();
+        // Sætter delete song on playlist stage
+        FXMLLoader loader = new FXMLLoader(
+                HelloApplication.class.getResource("Delete/deletesongonplaylistdialog.fxml"));
+        Parent root = loader.load();
+
+        DeleteController deleteController = loader.getController();
+        deleteController.setSongModel(songModel);
+        deleteController.setSelectedPlaylist(selectedPlaylist);
+        deleteController.setSelectedSong(selectedSong);
+
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Delete song from playlist");
+        stage.initModality(Modality.WINDOW_MODAL);
+        stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
+        stage.showAndWait();
+
     }
 
 
@@ -408,7 +440,7 @@ public class MainController {
         tblAllSongs.refresh();
     }
     @FXML
-    public void handleDeleteSong(ActionEvent actionEvent) throws IOException {
+    public void handleDeleteSong(ActionEvent actionEvent) throws Exception {
         Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
@@ -428,7 +460,17 @@ public class MainController {
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
 
+        // Refresh tables and lists
         tblAllSongs.refresh();
+        tblPlaylists.refresh();
+        lstSongsOnPlaylist.refresh();
+
+        //her genindlæser man sangene og opdatere playlistens liste med det samme, så man kan se de opdaterede sange...
+        Playlist selectedPlaylist = tblPlaylists.getSelectionModel().getSelectedItem();
+
+        if (selectedPlaylist != null) {
+            songModel.songsOnPlaylist(selectedPlaylist);
+        }
     }
 
 

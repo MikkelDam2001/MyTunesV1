@@ -92,6 +92,13 @@ public class SongModel {
         songsOnAPlaylist.add(song);
     }
 
+    public void removeSongFromPlaylist(Song song, Playlist playlist) throws Exception {
+        songManager.removeSongFromPlaylist(song,playlist);
+
+        //sletter sangen fra playlisten.
+        songsOnAPlaylist.remove(song);
+    }
+
     //Used for showing song length in gui list of all songs
     //used in MainController
     public String formatDuration(int time) {

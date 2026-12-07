@@ -48,7 +48,11 @@ public class DeleteController {
     }
 
     @FXML
-    public void handleSongOnPLDeleteFinal(ActionEvent actionEvent) {
+    public void handleSongOnPLDeleteFinal(ActionEvent actionEvent) throws Exception {
+        if (selectedSong != null && selectedPlaylist != null) {
+            songModel.removeSongFromPlaylist(selectedSong, selectedPlaylist);
+        }
+        ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
     }
 
     @FXML

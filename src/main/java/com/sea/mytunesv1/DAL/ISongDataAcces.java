@@ -20,5 +20,9 @@ public interface ISongDataAcces {
 
     void addSongToPlaylist(Song song, Playlist playlist) throws Exception;
 
+    void removeSongFromPlaylist(Song song, Playlist playlist) throws Exception;
+
     void swapSongPosition(Playlist playlist, Song a, Song b) throws Exception;
 }
+
+
