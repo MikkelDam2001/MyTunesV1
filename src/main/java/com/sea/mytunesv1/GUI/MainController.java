@@ -183,7 +183,19 @@ public class MainController {
 
         //setup colums i tableveiw til playlists
         colPlName.setCellValueFactory(new PropertyValueFactory<>("name"));
-        colPlNumOfSongs.setCellValueFactory(new PropertyValueFactory<>("songs"));
+        colPlNumOfSongs.setCellValueFactory(cellData ->
+                {
+                    try {
+                        return new SimpleStringProperty(
+                                String.valueOf(
+                                        playlistModel.getNumberOfSongs(cellData.getValue())
+                                )
+                        );
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+        );
         colPlTime.setCellValueFactory(cellData ->
                 {
                     try {

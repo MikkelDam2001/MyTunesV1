@@ -59,4 +59,8 @@ public class PlaylistModel {
     public int getPlaylistDuration(Playlist playlist) throws Exception {
         return songDAO.getPlaylistDuration(playlist);
     }
+
+    public int getNumberOfSongs(Playlist playlist) throws Exception {
+        return playlistManager.getNumberOfSongs(playlist);
+    }
 }
