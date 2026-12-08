@@ -42,9 +42,9 @@ public class EditController {
         txtTitle.setText(selectedSong.getTitle());
         txtArtist.setText(selectedSong.getArtist());
         txtFile.setText(selectedSong.getFilepath());
-
     }
 
+    //alt hvad der er i initialize bliver kørt når EditController bliver åbnet
     public void initialize() {
         if(cmbCategory != null)
             cmbCategory.getItems().addAll("Pop", "Rock", "Hip-Hop", "Jazz", "Classical", "Electronic", "Country", "R&B", "House");
@@ -56,23 +56,26 @@ public class EditController {
             selectedPlaylist.setName(txtNameOfNewPlaylist.getText());
             playlistModel.editPlaylist(selectedPlaylist);
         }
-
+        //lukker edit vinduet til playliste
         ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
     }
 
     @FXML
     public void handleCancelPlaylistEdit(ActionEvent actionEvent) {
+        //lukker edit vinduet til playliste
         ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
     }
 
     @FXML
     public void handleCancelEditSong(ActionEvent actionEvent) {
+        //lukker edit vinduet til song
         ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
     }
 
     @FXML
     public void handleSaveSongEdit(ActionEvent actionEvent) throws Exception {
 
+        //sætter data ind fra tekstfelt til sangens parametere
         if (selectedSong != null){
             selectedSong.setTitle(txtTitle.getText());
             selectedSong.setArtist(txtArtist.getText());
@@ -81,20 +84,21 @@ public class EditController {
             selectedSong.setFilepath(txtFile.getText());
             songModel.editSong(selectedSong);
         }
+        //lukker vinduet, hvor man gemmer sangen
         ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
 
     }
 
     public void handleChooseFile(ActionEvent actionEvent) {
         FileChooser chooser = new FileChooser();
-        // Adds a file filter in file routing
+        // tilføjer et filter, så man kun kan vælge wav eller mp3 filer.
         chooser.getExtensionFilters().add(
                 new FileChooser.ExtensionFilter("MP3 files", "*.mp3"));
         chooser.getExtensionFilters().add(
                 new FileChooser.ExtensionFilter("WAV files", "*.wav"));
         File file = chooser.showOpenDialog(txtFile.getScene().getWindow());
         if (file != null) {
-            // sets file
+            // vælger/sætter filen
             selectedFile = file;
             txtFile.setText(file.getName());
         }
