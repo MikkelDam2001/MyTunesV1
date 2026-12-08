@@ -21,7 +21,7 @@ public class SongDAO_DB implements ISongDataAcces {
     public List<Song> getAllSongs() throws Exception {
         List<Song> songs = new ArrayList<>();
 
-        // get data from db
+        // få data fra database
         // try-with-resources
         try (Connection conn = dbConnector.getConnection();
              Statement stmt = conn.createStatement()) {
@@ -32,7 +32,7 @@ public class SongDAO_DB implements ISongDataAcces {
 
             while (rs.next()) {
 
-                // transfer rows to arraylist
+                // hent data fra rækker over i song variabler og dermed har det til listen af sange
                 int id = rs.getInt("Id");
                 String title = rs.getString("Title");
                 String artist = rs.getString("Artist");
@@ -64,10 +64,10 @@ public class SongDAO_DB implements ISongDataAcces {
             stmt.setString(5, newSong.getFilepath());
 
 
-            // Run the specified SQL statement
+            // kør sql forespørgsel
             stmt.executeUpdate();
 
-            // Get the generated ID from the DB
+            // få det automatisk generede id fra databasen
             ResultSet rs = stmt.getGeneratedKeys();
             int id = 0;
 
@@ -75,7 +75,7 @@ public class SongDAO_DB implements ISongDataAcces {
                 id = rs.getInt(1);
             }
 
-            // Create song object and send up the layers
+            //her laves sangen med tilsvarende værdier
             Song createdSong = new Song(id, newSong.getTitle(), newSong.getArtist(), newSong.getCategory(), newSong.getTime(), newSong.getFilepath());
 
             return createdSong;
@@ -85,6 +85,7 @@ public class SongDAO_DB implements ISongDataAcces {
         }
     }
 
+    //finder det generede id til en sang og opdatere værdierne af data...title, artist...
     @Override
     public void editSong(Song song) throws Exception {
         String sql = "UPDATE Song SET Title = ?, Artist = ?, Category = ?, Time = ?, Filepath = ? WHERE Id = ?";
@@ -102,7 +103,7 @@ public class SongDAO_DB implements ISongDataAcces {
             stmt.setInt(6, song.getId());
 
 
-            // run the sql command
+            // kør sql forespørgsel
             stmt.executeUpdate();
         }
 
@@ -116,23 +117,24 @@ public class SongDAO_DB implements ISongDataAcces {
 
         try (Connection conn = dbConnector.getConnection()) {
 
-            // Start transaction
+            // autocommit er som standard true, hvilket gør at enhver sql forespørgsel bliver gemt(committed) når den er udført.
+            // bruger autocommit = false, fordi man på den måde sikre sig at både slet fra playlister og slet sangen bliver opfyldt inden man gemmer ændringerne
             conn.setAutoCommit(false);
 
             try {
-                // Remove song from all playlists
+                // slet fra alle playlister
                 try (PreparedStatement stmt = conn.prepareStatement(sqlPlaylist)) {
                     stmt.setInt(1, song.getId());
                     stmt.executeUpdate();
                 }
 
-                // Delete song itself
+                // slet selve sangen
                 try (PreparedStatement stmt = conn.prepareStatement(sqlSong)) {
                     stmt.setInt(1, song.getId());
                     stmt.executeUpdate();
                 }
 
-                // Save changes
+                // her gemmer man ændringerne
                 conn.commit();
 
             } catch (Exception e) {
@@ -152,7 +154,7 @@ public class SongDAO_DB implements ISongDataAcces {
                 "ORDER BY Playlist_Songs.Position";
 
 
-        // get data from db
+        // få data fra databasen
         // try-with-resources
         try (Connection conn = dbConnector.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 
@@ -163,7 +165,7 @@ public class SongDAO_DB implements ISongDataAcces {
 
             while (rs.next()) {
 
-                // transfer rows to arraylist
+                //henter parameter data fra given sang fra databasen og indsætter det i arraylisten af sange
                 int id = rs.getInt("Id");
                 String title = rs.getString("Title");
                 String artist = rs.getString("Artist");
@@ -179,6 +181,9 @@ public class SongDAO_DB implements ISongDataAcces {
 
         return songsOnPlaylist;
     }
+
+
+    //sql lavet, for at tilføje sangen nederst på listen.
     @Override
     public void addSongToPlaylist(Song song, Playlist playlist) throws Exception {
         String sql = "INSERT INTO Playlist_Songs (Playlist_Id, Song_Id, Position) "
@@ -194,11 +199,12 @@ public class SongDAO_DB implements ISongDataAcces {
             stmt.setInt(2, song.getId());
             stmt.setInt(3, playlist.getId());
 
-            // run the sql command
+            // kør sql forespørgsel
             stmt.executeUpdate();
         }
     }
 
+    //finder playlist id og son id...
     @Override
     public void removeSongFromPlaylist(Song song, Playlist playlist) throws Exception {
         String sql = "DELETE FROM Playlist_Songs WHERE Playlist_Id = ? AND Song_Id = ?";
@@ -212,22 +218,29 @@ public class SongDAO_DB implements ISongDataAcces {
             stmt.setInt(1, playlist.getId());
             stmt.setInt(2, song.getId());
 
-            // run the sql command
+            // kør sql forespørgsel
             stmt.executeUpdate();
         }
     }
+
+
     public int getPlaylistDuration(Playlist playlist) throws Exception {
         int totalTime = 0;
 
+        //laver en liste med alle sange fra en playliste
         List<Song> songs = getSongsOnPlaylist(playlist);
 
+        //kører alle sange igennem og tilføjer deres tid (int / sekunder)
         for (Song song : songs) {
             totalTime += song.getTime();
         }
 
+        //totalTime = en int / sekunder
         return totalTime;
     }
 
+
+    //finder positionen af de 2 sange, som skal byttes rundt.. ryk op eller ned...
     @Override
     public void swapSongPosition(Playlist playlist, Song a, Song b) throws Exception {
         String sql = "UPDATE Playlist_Songs SET Position = CASE Song_Id "
