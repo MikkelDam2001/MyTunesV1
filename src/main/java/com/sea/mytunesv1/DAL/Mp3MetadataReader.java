@@ -9,39 +9,38 @@ import java.io.File;
 import java.util.concurrent.CompletableFuture;
 
 
+
 public class Mp3MetadataReader {
 
-    // Finder længden på en MP3-fil og returnerer den i sekunder.
-    // CompletableFuture bruges, fordi indlæsningen sker asynkront.
+    // Finder MP3-filens længde i sekunder.
+    // CompletableFuture gør det muligt at hente resultatet asynkront.
+    // CompletableFuture gør det muligt at fortsætte programmet,
+    // mens MP3-filen indlæses, og modtage resultatet, når det er klar.
     public CompletableFuture<Integer> getDuration(File file) {
 
-        // Opretter et CompletableFuture, som senere skal indeholde sangens længde.
+        // Opretter et CompletableFuture til sangens længde.
         CompletableFuture<Integer> future = new CompletableFuture<>();
 
-        // Opretter et Media-objekt ud fra MP3-filens sti.
-        // toURI().toString() konverterer filens sti til en URL, som JavaFX kan bruge.
+        // Opretter et Media-objekt ud fra filens sti.
         Media media = new Media(file.toURI().toString());
 
-        // Opretter en MediaPlayer, som indlæser MP3-filen.
-        // Vi behøver ikke afspille sangen for at finde dens længde.
+        // Opretter en MediaPlayer til indlæsning af filen.
         MediaPlayer player = new MediaPlayer(media);
 
-        // Denne metode bliver kaldt, når JavaFX er færdig med at indlæse filen.
+        // Køres, når filen er færdig med at indlæse.
         player.setOnReady(() -> {
 
-            // Henter sangens længde i sekunder.
-            // getDuration() giver en Duration, og toSeconds() konverterer den til sekunder.
-            // (int) konverterer resultatet fra double til int.
+            // Henter sangens længde i hele sekunder (og gjort fra double til int (f.eks. 231,56 til 231).
             int duration = (int) media.getDuration().toSeconds();
 
-            // Giver CompletableFuture resultatet, så andre dele af programmet kan modtage det.
+            // Returnerer resultatet gennem CompletableFuture.
             future.complete(duration);
 
-            // Frigiver MediaPlayerens ressourcer, da vi er færdige med den.
+            // Frigiver MediaPlayerens ressourcer.
             player.dispose();
         });
 
-        // Denne metode bliver kaldt, hvis der opstår en fejl under indlæsningen.
+        // Køres, hvis der opstår en fejl under indlæsningen.
         player.setOnError(() -> {
 
             // Sender fejlen videre gennem CompletableFuture.
@@ -51,8 +50,7 @@ public class Mp3MetadataReader {
             player.dispose();
         });
 
-        // Returnerer CompletableFuture.
-        // Resultatet bliver tilgængeligt, når MP3-filen er færdig med at indlæse.
+        // Returnerer CompletableFuture med sangens længde.
         return future;
     }
 }
