@@ -204,7 +204,7 @@ public class SongDAO_DB implements ISongDataAcces {
         }
     }
 
-    //finder playlist id og son id...
+    //finder playlist id og song id...
     @Override
     public void removeSongFromPlaylist(Song song, Playlist playlist) throws Exception {
         String sql = "DELETE FROM Playlist_Songs WHERE Playlist_Id = ? AND Song_Id = ?";
