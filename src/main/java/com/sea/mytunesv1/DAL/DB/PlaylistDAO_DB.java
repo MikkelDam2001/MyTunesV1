@@ -19,6 +19,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
     }
 
 
+    //henter alle playlists fra databasen gennem en sql forespørgsel og henter dataene.
     @Override
     public List<Playlist> getAllPlaylists() throws Exception {
         List<Playlist> playlists = new ArrayList<>();
@@ -48,6 +49,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
         return playlists;
     }
 
+    //Her oprettes forbindelse til databasen og laver en sql forespørgsel, hvor man opretter en ny playliste.
     @Override
     public Playlist createPlaylist(Playlist newPlaylist) throws Exception {
         String sql = "INSERT INTO Playlist (Name, Songs, Time) VALUES (?,0,0);";
@@ -58,10 +60,10 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
             // Bind parameters
             stmt.setString(1,newPlaylist.getName());
 
-            // Run the specified SQL statement
+            // kører sql forespørgslen
             stmt.executeUpdate();
 
-            // Get the generated ID from the DB
+            // får det automatisk genererede id fra databasen
             ResultSet rs = stmt.getGeneratedKeys();
             int id = 0;
 
@@ -69,7 +71,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
                 id = rs.getInt(1);
             }
 
-            // laver playlist object and sender den igennem 3-lags
+            // laver playlist objekt og sender den igennem 3-lags
             Playlist createdPlaylist = new Playlist(id, newPlaylist.getName(),0,0);
 
             return createdPlaylist;
@@ -82,6 +84,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
     }
 
 
+    //opretter forbindelse til database, spørgsmålstegn får følgende data.
     @Override
     public void editPlaylist(Playlist playlist) throws Exception {
         String sql = "UPDATE Playlist SET Name = ?, Songs = ?, Time = ? WHERE Id = ?";
@@ -97,7 +100,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
             stmt.setInt(4, playlist.getId());
 
 
-            // run the sql command
+            // kører sql forespørgsel
             stmt.executeUpdate();
 
     }
@@ -105,6 +108,9 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
 
 
     }
+
+
+
     @Override
     public void deletePlaylist(Playlist playlist) throws Exception {
         String sqlSong = "DELETE FROM Playlist_Songs WHERE Playlist_Id = ?";
@@ -118,13 +124,13 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
             // bind parameters til ? for sange på playlisten
             stmtSongs.setInt(1, playlist.getId());
 
-            // run the sql command
+            // kør sql forespørgsel
             stmtSongs.executeUpdate();
 
             // bind parameters til ? for playlisten
             stmtPlaylists.setInt(1, playlist.getId());
 
-            // run the sql command
+            // kør sql forespørgsel
             stmtPlaylists.executeUpdate();
 
         }

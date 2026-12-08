@@ -16,9 +16,12 @@ public class DBConnector {
     private SQLServerDataSource dataSource;
 
     public DBConnector() throws IOException {
+
+        //loader databaseProperties med vores fil.
         Properties databaseProperties = new Properties();
         databaseProperties.load(new FileInputStream(new File(PROP_FILE)));
 
+        //finder navnene og koderne i vores fil.
         dataSource = new SQLServerDataSource();
         dataSource.setServerName(databaseProperties.getProperty("Server"));
         dataSource.setDatabaseName(databaseProperties.getProperty("Database"));
@@ -28,11 +31,13 @@ public class DBConnector {
         dataSource.setTrustServerCertificate(true);
     }
 
+    //Her får man connection til serveren, ud fra de allerede givet properties. server, database, user...
     public Connection getConnection() throws SQLServerException {
         return dataSource.getConnection();
     }
 
 
+    //main bruges egentlig som en lille test om properties filen kan indlæses, at databaseoplysninger er korrekte, og at man kan oprette forbindelse til serveren
     public static void main(String[] args) throws Exception {
         DBConnector databaseConnector = new DBConnector();
 
