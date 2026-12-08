@@ -9,10 +9,10 @@ import javafx.stage.Stage;
 // Java imports
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class MyTunesApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Main/mainview.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(MyTunesApp.class.getResource("Main/mainview.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("MyTunes");
         stage.setScene(scene);
