@@ -88,57 +88,79 @@ public class MainController {
     }
 
     public void initialize()  {
+
+        // Forbinder tables og lists til de diverse Observable lists i SongModel og PlaylistModel
         tblAllSongs.setItems(songModel.getSongsAvailable());
 
         tblPlaylists.setItems(playlistModel.getPlaylistsAvailable());
 
         lstSongsOnPlaylist.setItems(songModel.getSongsOnAPlaylist());
 
+        // Viser hvor mange sange, der er oprettet i tblAllSongs.
+        // Holder listen opdateret, når der bliver tilføjet eller slettet en sang.
         lblTotalSongs.textProperty().bind(
                 Bindings.size(tblAllSongs.getItems()).asString().concat(" Songs"));
 
+        // Play/Pause ikon registreres.
         playPauseView.setPreserveRatio(true);
         playPauseView.setFitHeight(64);
         btnPlayPause.setGraphic(playPauseView);
 
+        // Viser Pause ikonet når sang afspilles
+        // Viser Play ikonet når sang er sat på pause.
+        musicController.playingProperty().addListener((obs, wasPlaying, isPlaying) ->
+                playPauseView.setImage(isPlaying ? pauseImage : playImage));
+
+        // Viser titel og artist navn, på den valgte sang, under slideren i mainview, Når sangen afspilles.
         musicController.currentSongProperty().addListener((obs, old, song) ->
                 lblCurrentSong.setText(song.getTitle() + " - " + song.getArtist()));
 
+        // Regulerer sliderens længde, så den passer til længden af sangen
         musicController.totalSecondsProperty().addListener((obs, oldV, newV) ->
                 sldSongProgress.setMax(newV.doubleValue()));
 
+        // Sætter sliderens maximum til længden af sangen.
         musicController.currentSecondsProperty().addListener((obs, oldV, newV) -> {
             if (!sldSongProgress.isValueChanging()) {
                 sldSongProgress.setValue(newV.doubleValue());
             }
         });
 
+        /*
+        Opdaterer farven på slideren når værdien ændres.
+        Opdaterer time label når værdien ændres.
+        (Når der bliver skiftet sang).
+        */
         sldSongProgress.valueProperty().addListener((obs, oldV, newV) -> {
             updateSliderColor();
             updateTimeLabel();
         });
 
+        /*
+        Opdaterer/resetter sliderens farve og time label, når ny sang bliver afspillet.
+        (opdateres når sliderens max længde ændres).
+         */
         sldSongProgress.maxProperty().addListener((obs, oldV, newV) -> {
             updateSliderColor();
             updateTimeLabel();
         });
-
+        // SLider og time label opdaterer ved afspilning af første sang.
         Platform.runLater(() -> {
             updateSliderColor();
             updateTimeLabel();
         });
 
+        // User kan spole frem og tilbage i den afspillende sang.
         sldSongProgress.valueChangingProperty().addListener((obs, wasChanging, isChanging) -> {
             if (!isChanging) {
                 musicController.seek(sldSongProgress.getValue());
             }
         });
 
+        // User kan trykke på slideren track, for at hoppe frem eller tilbage i sangen.
         sldSongProgress.setOnMouseReleased(e -> musicController.seek(sldSongProgress.getValue()));
 
-        musicController.playingProperty().addListener((obs, wasPlaying, isPlaying) ->
-                playPauseView.setImage(isPlaying ? pauseImage : playImage));
-
+        // Funktionen dobbelt klik. Når user dobbeltklikker på en sang i tblAllSongs afspilles sangen.
         tblAllSongs.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
@@ -151,7 +173,7 @@ public class MainController {
             }
 
         });
-        //afspil fra en playlist
+        // Funktionen dobbelt klik. Når user dobbeltklikker på en sang i en playliste (lstSongsOnPlaylist) afspilles sangen.
         lstSongsOnPlaylist.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
                 Song selected = lstSongsOnPlaylist.getSelectionModel().getSelectedItem();
@@ -164,6 +186,7 @@ public class MainController {
 
         //listner på playlister, der ændre teksten på label Playlist Navn, og viser den valgte playliste
         tblPlaylists.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
+
             // newValue er den playlist, der er valgt, og køre kun så længe en playlist er valgt
             if (newValue != null) {
                 lblChosenPlaylist.setText(newValue.getName());
@@ -179,19 +202,21 @@ public class MainController {
 
         });
 
-        // I initialize method
-// setup columns i tableview til sange
+        // Sætter columns i tblAllSongs.
         colTitle.setCellValueFactory(new PropertyValueFactory<>("title"));
         colArtist.setCellValueFactory(new PropertyValueFactory<>("artist"));
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
-        //gui lstAllSongs shows minutes and seconds on a song
+
+        // GUI tblAllSongs viser minutter og sekunder af sangene i table.
         colTime.setCellValueFactory(cellData ->
                 new SimpleStringProperty(songModel.formatDuration(cellData.getValue().getTime())
                 )
         );
 
-        //setup colums i tableveiw til playlists
+        //sætter colums i tblAllPlaylists.
         colPlName.setCellValueFactory(new PropertyValueFactory<>("name"));
+
+        // GUI tblAllPlaylists viser antal sange på de forskellige playlists.
         colPlNumOfSongs.setCellValueFactory(cellData ->
                 {
                     try {
@@ -205,6 +230,8 @@ public class MainController {
                     }
                 }
         );
+
+        // GUI tblAllSongs viser længden af de forskellige playlists i minutter og sekunder.
         colPlTime.setCellValueFactory(cellData ->
                 {
                     try {
@@ -219,16 +246,19 @@ public class MainController {
                 }
         );
 
-        //højrekilk menu
         //højreklik menu der skal vise playlister en sang kan tilføjes til.
         ContextMenu songMenu = new ContextMenu();
+
         //Menu elementer der kan vises ved højreklik
         Menu addToPlaylistMenu = new Menu("Add to Playlist");
+
         //tilføjer valgte emner til menuen
         songMenu.getItems().add(addToPlaylistMenu);
+
         //lader tabellen tilgå songMenu
         tblAllSongs.setContextMenu(songMenu);
-        //clear addToPlaylist så den bliver fyldt ud hver gang den åbnes
+
+        //clear addToPlaylist så den bliver fyldt ud hver gang den åbnes.
         songMenu.setOnShowing(event -> {
             addToPlaylistMenu.getItems().clear();
             for (Playlist playlist : playlistModel.getPlaylistsAvailable() ) {
@@ -238,7 +268,6 @@ public class MainController {
                 if (selected == null) return;
                     try {
                         songModel.addSongToPlaylist(selected, playlist);
-
                         // Update playlist table
                         tblPlaylists.refresh();
                     }
@@ -252,6 +281,7 @@ public class MainController {
             }
         });
     }
+
         private void displayError(Throwable t) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Something went wrong");
@@ -259,38 +289,54 @@ public class MainController {
             alert.showAndWait();
         }
 
+        // Formidler længden af en sang til minutter:sekunder (1:23).
+        // Vises ved siden af slideren i mainview.
         private String formatTime(double seconds) {
         int total = (int) Math.max(0, seconds);
         return String.format("%d:%02d", total / 60, total % 60);
         }
+
+        // Viser nuværende minut og sekund afspillet af sangen, og længden af sangen ved siden af slideren (1:23 / 3:21).
         private void updateTimeLabel(){
         lblSongTime.setText(formatTime(sldSongProgress.getValue()) + " / " + formatTime(sldSongProgress.getMax()));
         }
 
+        // Opdaterer sliderens farve til grøn ud fra hvor meget af sangen der er blevet afspillet.
         private void updateSliderColor(){
         Node track = sldSongProgress.lookup(".track");
         if (track == null)
+            // returnerer ingenting, hvis der ikke er valgt en sang at afspille.
             return;
+
 
         double max = sldSongProgress.getMax();
         double pct = max >0 ? sldSongProgress.getValue() / max * 100 : 0;
 
+        // sætter farve på slideren
         track.setStyle(String.format(Locale.US,
                 "-fx-background-color: linear-gradient(to right, #1ED760 %.2f%%, #444444 %.2f%%);" +
-                         "fx-background-radius: 5;", pct, pct));
+                         "-fx-background-radius: 5;", pct, pct));
         }
+
     @FXML
     public void handlePlayNext(ActionEvent actionEvent){
+        // Kalder playNext metode fra musicController.
+        // Skipper nuværende sang og afspiller næste sang på playlisten.
         musicController.playNext();
     }
+
     @FXML
     public void handlePlayPrevious(ActionEvent actionEvent){
+        // Kalder playPrevious metode fra musicController.
+        // Afspiller sangen før den nuværende på playlisten, hvis der er afspillet mindre end 3 sekunder af nuværende sang.
         musicController.playPrevious();
     }
     @FXML
     public void handlePlayPause(ActionEvent actionEvent){
+        // Kalder tooglePlayPause metode fra musicController.
         musicController.togglePlayPause();
     }
+
     @FXML
     public void handleNewPlaylist(ActionEvent actionEvent) throws IOException {
 
