@@ -48,4 +48,9 @@ public class PlaylistManager {
     public int getNumberOfSongs(Playlist playlist) throws Exception {
         return songDAO.getSongsOnPlaylist(playlist).size();
     }
+
+    // Returnerer total duration af diverse playlists
+    public int getPlaylistDuration(Playlist playlist) throws Exception {
+        return songDAO.getPlaylistDuration(playlist);
+    }
 }
