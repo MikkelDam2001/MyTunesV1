@@ -34,11 +34,13 @@ public class SongController {
     private int selectedSongDuration;
 
 
+    // songModel er en parameter (som en slags lokal variabel) og this.songModel er en instansvariabel
     public void setSongModel(SongModel songModel) {
         this.songModel = songModel;
     }
 
 
+    //alt hvad der er i initialize bliver kørt når SongController bliver åbnet
     @FXML
     public void initialize(){
         cmbCategory.getItems().addAll("Pop", "Rock", "Hip-Hop", "Jazz", "Classical", "Electronic", "Country", "R&B", "House");
@@ -50,28 +52,29 @@ public class SongController {
         }
     }
 
-    // Handles the chosen file
+    // håndtere den valgte fil når man vil oprette en ny sang.
     @FXML
     public void handleChooseFile(ActionEvent actionEvent) {
-
+        //(type, variabel = objekt) bruges til at åbne et nyt vindue hvorfra man vælger en fil
         FileChooser chooser = new FileChooser();
-        // Adds a file filter in file routing
+        // filter der gør at man kun kan vælge MP3 eller WAV filer
         chooser.getExtensionFilters().add(
                 new FileChooser.ExtensionFilter("MP3 files", "*.mp3"));
         chooser.getExtensionFilters().add(
                 new FileChooser.ExtensionFilter("WAV files", "*.wav"));
+        //åbner vinduet og venter på imput fra bruger
         File file = chooser.showOpenDialog(txtFile.getScene().getWindow());
         if (file != null) {
-            // sets file
+            // gemmer valgte fil i et felt (selectedFile)
             selectedFile = file;
             txtFile.setText(file.getName());
-            // Gets the song duration through SongModel
+            // får sangens længde gennem songModel
             songModel.getSongDuration(file).thenAccept(duration -> {
 
-                // Get duration, so we can use it in database as number/int...1234
+                // får længde, så vi kan bruge det i DB som tal/int...1234
                 selectedSongDuration = duration;
 
-                // Displays the duration as minutes:seconds
+                // Viser længden som minutter:sekunder
                 int minutes = duration / 60;
                 int seconds = duration % 60;
 
@@ -82,6 +85,7 @@ public class SongController {
         }
     }
 
+    //lukker vinduet når cancel trykkes
     @FXML
     private void handleCancelNewSong(ActionEvent actionEvent) {
         ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
@@ -89,31 +93,35 @@ public class SongController {
 
     @FXML
     private void handleSaveNewSong(ActionEvent actionEvent) {
-        // get user song data from UI
+        // henter det intastede data fra brugeren i UI
         String title = txtTitle.getText();
         String artist = txtArtist.getText();
         String genre = cmbCategory.getValue();
+        //hvis ingen genre er valgt, gør ingenting
         if (genre == null){
             return;
         }
         int time = selectedSongDuration;
         String filepath = txtFile.getText();
 
+        //(type variabel = objekt) opretter en ny sang med id = -1 og de data brugeren har valgt
         Song newSong = new Song(-1, title, artist, genre, time, filepath);
 
+        //forsøger at oprette sangen
         try {
             songModel.createSong(newSong);
             Node source = (Node) actionEvent.getSource();
             Stage stage = (Stage) source.getScene().getWindow();
             stage.close();
 
-
+        // hvis fejl gå i catch og vis bruger en Error
         }catch (Exception err){
             displayError(err);
 
         }
 
     }
+    //den Error bruger vises
     private void displayError(Throwable t) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Something went wrong");
