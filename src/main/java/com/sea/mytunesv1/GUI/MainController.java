@@ -4,13 +4,12 @@ package com.sea.mytunesv1.GUI;
 import com.sea.mytunesv1.BE.Playlist;
 import com.sea.mytunesv1.BE.Song;
 import com.sea.mytunesv1.GUI.Model.SongModel;
-import com.sea.mytunesv1.HelloApplication;
+import com.sea.mytunesv1.MyTunesApp;
 import com.sea.mytunesv1.GUI.Model.PlaylistModel;
 
 // Java FX imports
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,8 +25,6 @@ import javafx.stage.Stage;
 import javafx.application.Platform;
 
 // Java imports
-import java.util.List;
-import java.util.Objects;
 import java.io.IOException;
 import java.util.Locale;
 
@@ -297,7 +294,7 @@ public class MainController {
         // SETS NEW PLAYLIST STAGE
 
         FXMLLoader loader = new FXMLLoader(
-                HelloApplication.class.getResource("New/newplaylistdialog.fxml"));
+                MyTunesApp.class.getResource("New/newplaylistdialog.fxml"));
         Parent root = loader.load();
         PlaylistController playlistController = loader.getController();
         playlistController.setPlaylistModel(playlistModel);
@@ -320,7 +317,7 @@ public class MainController {
         // SETS EDIT PLAYLIST STAGE
 
         FXMLLoader loader = new FXMLLoader(
-                HelloApplication.class.getResource("Edit/editplaylistdialog.fxml"));
+                MyTunesApp.class.getResource("Edit/editplaylistdialog.fxml"));
         Parent root = loader.load();
 
         EditController editController = loader.getController();
@@ -345,7 +342,7 @@ public class MainController {
 
         // SETS DELETE PLAYLIST STAGE
         FXMLLoader loader = new FXMLLoader(
-                HelloApplication.class.getResource("Delete/deleteplaylistdialog.fxml"));
+                MyTunesApp.class.getResource("Delete/deleteplaylistdialog.fxml"));
         Parent root = loader.load();
 
         DeleteController deleteController = loader.getController();
@@ -398,7 +395,7 @@ public class MainController {
 
         // Sætter delete song on playlist stage
         FXMLLoader loader = new FXMLLoader(
-                HelloApplication.class.getResource("Delete/deletesongonplaylistdialog.fxml"));
+                MyTunesApp.class.getResource("Delete/deletesongonplaylistdialog.fxml"));
         Parent root = loader.load();
 
         DeleteController deleteController = loader.getController();
@@ -423,7 +420,7 @@ public class MainController {
 
         // SETS NEW SONG STAGE.
          FXMLLoader loader = new FXMLLoader(
-                 HelloApplication.class.getResource("New/newsongdialog.fxml"));
+                 MyTunesApp.class.getResource("New/newsongdialog.fxml"));
          Parent root = loader.load();
 
          SongController songController = loader.getController();
@@ -446,7 +443,7 @@ public class MainController {
 
         // SETS EDIT SONG STAGE
         FXMLLoader loader = new FXMLLoader(
-                HelloApplication.class.getResource("Edit/editsongdialog.fxml"));
+                MyTunesApp.class.getResource("Edit/editsongdialog.fxml"));
         Parent root = loader.load();
 
         EditController editController = loader.getController();
@@ -469,7 +466,7 @@ public class MainController {
 
         // SETS DELETE SONG STAGE
         FXMLLoader loader = new FXMLLoader(
-                HelloApplication.class.getResource("Delete/deletesongdialog.fxml"));
+                MyTunesApp.class.getResource("Delete/deletesongdialog.fxml"));
         Parent root = loader.load();
 
         DeleteController deleteController = loader.getController();
