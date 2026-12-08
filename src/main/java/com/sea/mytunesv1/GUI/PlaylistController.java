@@ -19,13 +19,11 @@ import java.util.List;
 
 public class PlaylistController {
     @FXML
-    private Label lblNewPlaylist, lblPlaylistName;
-    @FXML
     private TextField txtNameOfNewPlaylist;
     private PlaylistModel playlistModel;
 
 
-
+    // playlistModel er en parameter (som en slags lokal variabel) og this.playlistModel er en instansvariabel
     public void setPlaylistModel(PlaylistModel playlistModel) {
         this.playlistModel = playlistModel;
     }
@@ -33,24 +31,25 @@ public class PlaylistController {
 
     @FXML
     private void handleSaveNewPlaylist(ActionEvent actionEvent) {
-        // get user Playlist data from UI
+        // får data fra Bruger i UI (navn til ny playliste)
         String name = txtNameOfNewPlaylist.getText();
 
         Playlist newPlaylist = new Playlist(-1, name, 0, 0);
 
+        //forsøger at oprette en ny playliste
         try {
             playlistModel.createPlaylist(newPlaylist);
             Node source = (Node) actionEvent.getSource();
             Stage stage = (Stage) source.getScene().getWindow();
             stage.close();
 
-
+        // hvis fejl gå i catch og vis bruger en Error
         } catch (Exception err) {
             displayError(err);
 
         }
     }
-
+    //den Error bruger vises
     private void displayError(Throwable t)  {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Something went wrong");
@@ -58,6 +57,7 @@ public class PlaylistController {
         alert.showAndWait();
     }
 
+    //lukker vinduet hvis cancel trykkes
     public void handleCancelNewPlaylist(ActionEvent actionEvent) {
         ((Stage) ((Node) actionEvent.getSource()).getScene().getWindow()).close();
     }
