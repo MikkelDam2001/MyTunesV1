@@ -20,6 +20,7 @@ public class PlaylistModel {
     private PlaylistManager playlistManager;
     private SongDAO_DB songDAO;
 
+    // Loader alle playlists fra DAL laget ind i vores Observable list som vises i GUI (tblAllPlaylists).
     public PlaylistModel() throws Exception {
         playlistManager = new PlaylistManager();
         playlistsAvailable = FXCollections.observableArrayList();
@@ -27,39 +28,39 @@ public class PlaylistModel {
         songDAO = new SongDAO_DB();
     }
 
-
+    // Returnerer Observable list af playlists, så GUI(MainController) kan vise playlists.
     public ObservableList<Playlist> getPlaylistsAvailable() {
         return playlistsAvailable;
     }
 
-    public void searchPlaylists(String query) throws Exception {
-        List<Playlist> searchResults = playlistManager.searchPlaylists(query);
-        playlistsAvailable.clear();
-        playlistsAvailable.addAll(searchResults);
-    }
-
+    // Opetter en ny playlist og tilføjer den til Observable list, så GUI opdateres.
     public void createPlaylist(Playlist newPlaylist) throws Exception {
         Playlist createdPlaylist = playlistManager.createPlaylist(newPlaylist);
         playlistsAvailable.add(createdPlaylist);
     }
 
+    // Gemmer ændringer lavet til en eksisterende playlist og vises i GUI.
     public void editPlaylist(Playlist selectedPlaylist) throws Exception {
-        //Update playlist in DAL layer (through the layers)
+
+        // Opdaterer playlisten i DAL laget (gennem lagene)
         playlistManager.editPlaylist(selectedPlaylist);
     }
-
+    // Sletter playlist fra DAL laget og fra Observable list, så den fjernes fra GUI.
     public void deletePlaylist(Playlist selectedPlaylist) throws Exception {
-        //delete Playlist in DAL layer (through the layers)
+
+        // Sletter playlist i DAL laget (gennem lagene)
         playlistManager.deletePlaylist(selectedPlaylist);
 
-        //remove from observable list (and UI)
+        // Sletter den valgte playlist fra observable list(og GUI)
         playlistsAvailable.remove(selectedPlaylist);
     }
 
+    // returnerer total duration af diverse playlist på Observable list i GUI
     public int getPlaylistDuration(Playlist playlist) throws Exception {
-        return songDAO.getPlaylistDuration(playlist);
+        return playlistManager.getPlaylistDuration(playlist);
     }
 
+    // Returnerer Hvor mange sange der er på diverse playlists.
     public int getNumberOfSongs(Playlist playlist) throws Exception {
         return playlistManager.getNumberOfSongs(playlist);
     }
