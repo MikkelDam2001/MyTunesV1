@@ -14,9 +14,8 @@ public class SongManager {
     private SongSearcher songSearcher = new SongSearcher();
     private ISongDataAcces songDAO;
 
-    //vælger hvorfra vi vil have data (enten database eller mock..)
+    //vælger hvorfra vi vil have data. (Database)
     public SongManager() throws IOException {
-        //songDAO = new SongDAO_Mock();
         songDAO = new SongDAO_DB();
     }
 
