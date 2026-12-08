@@ -15,34 +15,36 @@ public class PlaylistManager {
     private IPlaylistDataAcces playlistDAO;
     private SongDAO_DB songDAO;
 
-    //vælger hvorfra vi vil have data (enten database eller mock..)
+    //vælger hvorfra vi vil have data (Database)
     public PlaylistManager() throws IOException {
 
         playlistDAO = new PlaylistDAO_DB();
         songDAO = new SongDAO_DB();
     }
-
+    // Returnerer alle playlists fra DAL laget.
     public List<Playlist> getAllPlaylists() throws Exception {
         return playlistDAO.getAllPlaylists();
     }
-
+    // Returnerer den playlist der matcher playlist navnet fra allPlaylist.
     public List<Playlist> searchPlaylists(String query) throws Exception {
         List<Playlist> allPlaylists = getAllPlaylists();
         List<Playlist> searchResult = PlaylistSearcher.search(allPlaylists, query);
         return searchResult;
     }
-
+    // Gemmer en ny playlist og returnerer playlisten.
     public Playlist createPlaylist (Playlist newPlaylist) throws Exception {
         return playlistDAO.createPlaylist(newPlaylist);
     }
+
+    // Opdaterer navnet på en eksisterende playliste.
     public void editPlaylist (Playlist selectedPlaylist) throws Exception {
         playlistDAO.editPlaylist(selectedPlaylist);
     }
-
+    // Sletter den valgte playliste
     public void deletePlaylist(Playlist selectedPlaylist) throws Exception {
         playlistDAO.deletePlaylist(selectedPlaylist);
     }
-
+    // Returnerer hvor mange sange der er på den valgte playlist
     public int getNumberOfSongs(Playlist playlist) throws Exception {
         return songDAO.getSongsOnPlaylist(playlist).size();
     }
