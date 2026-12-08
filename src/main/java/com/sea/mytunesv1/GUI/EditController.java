@@ -33,11 +33,13 @@ public class EditController {
     private Playlist selectedPlaylist;
     private PlaylistModel playlistModel;
 
+    //songModel er en parameter (som en slags lokal variabel) og this.songModel er en instansvariabel
     public void setSongModel(SongModel songModel) {
         this.songModel = songModel;
     }
 
     public void setSelectedSong(Song selectedSong) {
+        // tager den valgte sang og sætter data ind i edit dialogvinduet så de står der når den åbnes.
         this.selectedSong = selectedSong;
         txtTitle.setText(selectedSong.getTitle());
         txtArtist.setText(selectedSong.getArtist());
@@ -46,12 +48,15 @@ public class EditController {
     }
 
     public void initialize() {
+        //tjekker om det dialogvindue der åbnes er af song varianten (har Category) uden dette vil edit playlist crash.
+        //hvis Category findes, bliver den fyldt med alle de forskellige kategorier
         if(cmbCategory != null)
             cmbCategory.getItems().addAll("Pop", "Rock", "Hip-Hop", "Jazz", "Classical", "Electronic", "Country", "R&B", "House");
     }
 
     @FXML
     public void handleSavePlaylistEdit(ActionEvent actionEvent) throws Exception {
+
         if (selectedPlaylist != null) {
             selectedPlaylist.setName(txtNameOfNewPlaylist.getText());
             playlistModel.editPlaylist(selectedPlaylist);
