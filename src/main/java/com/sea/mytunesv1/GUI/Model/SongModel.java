@@ -106,6 +106,7 @@ public class SongModel {
     }
 
     // Formaterer længden af sangen til: timer:minutter:sekunder. (1:09:23) eller minutter:sekunder. (1:23)
+    //bruges også til tid på playliste
     public String formatDuration(int time) {
 
         int hours = time / 3600;
