@@ -105,13 +105,18 @@ public class SongModel {
         songsOnAPlaylist.remove(song);
     }
 
-    // Formidler længden af sangen til: minutter:sekunder. (1:23)
+    // Formidler længden af sangen til: timer:minutter:sekunder. (1:09:23) eller minutter:sekunder. (1:23)
     public String formatDuration(int time) {
 
-        int minutes = time / 60;
+        int hours = time / 3600;
+        int minutes = (time % 3600) / 60;
         int seconds = time % 60;
 
-        return String.format("%d:%02d", minutes, seconds);
+        if (hours > 0) {
+            return String.format("%d:%02d:%02d", hours, minutes, seconds);
+        } else {
+            return String.format("%d:%02d", minutes, seconds);
+        }
     }
 
     // Giver os mulighed for at flytte sangens position på playlisten.
