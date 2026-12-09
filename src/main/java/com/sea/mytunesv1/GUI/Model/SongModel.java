@@ -105,7 +105,7 @@ public class SongModel {
         songsOnAPlaylist.remove(song);
     }
 
-    // Formidler længden af sangen til: timer:minutter:sekunder. (1:09:23) eller minutter:sekunder. (1:23)
+    // Formaterer længden af sangen til: timer:minutter:sekunder. (1:09:23) eller minutter:sekunder. (1:23)
     public String formatDuration(int time) {
 
         int hours = time / 3600;
