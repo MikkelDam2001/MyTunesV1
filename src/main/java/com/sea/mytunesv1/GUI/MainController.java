@@ -61,7 +61,7 @@ public class MainController {
 
     @FXML
     public TableColumn<Song, String> colTitle, colArtist,colCategory, colTime;
-    //Song = every row holds a song object.. String = columns show text
+    //Song = hver række indeholder et song objekt... String = kolonner viser tekst..
 
     @FXML
     public TableColumn<Playlist, String> colPlName, colPlNumOfSongs,colPlTime;
@@ -199,7 +199,7 @@ public class MainController {
 
         });
 
-        // Sætter columns i tblAllSongs.
+        // Sætter kolonner i tblAllSongs.
         colTitle.setCellValueFactory(new PropertyValueFactory<>("title"));
         colArtist.setCellValueFactory(new PropertyValueFactory<>("artist"));
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
@@ -210,7 +210,7 @@ public class MainController {
                 )
         );
 
-        //sætter colums i tblAllPlaylists.
+        //sætter kolonner i tblAllPlaylists.
         colPlName.setCellValueFactory(new PropertyValueFactory<>("name"));
 
         // GUI tblAllPlaylists viser antal sange på de forskellige playlists.
@@ -330,15 +330,15 @@ public class MainController {
     }
     @FXML
     public void handlePlayPause(ActionEvent actionEvent){
-        // Kalder tooglePlayPause metode fra musicController.
+        // Kalder togglePlayPause metode fra musicController.
         musicController.togglePlayPause();
     }
 
     // button action: åbner newPlaylistDialog
     @FXML
     public void handleNewPlaylist(ActionEvent actionEvent) throws IOException {
-    // Loader layoutet af new playlist vinduet fra FXML filen
 
+    // Loader layoutet af new playlist vinduet fra FXML filen
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("New/newplaylistdialog.fxml"));
         Parent root = loader.load();

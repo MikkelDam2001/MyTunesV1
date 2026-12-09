@@ -41,7 +41,7 @@ public class SongModel {
         filteredList = new FilteredList<>(songsAvailable);
     }
 
-    // Opetter en ny sang og tilføjer den til Observable list, så GUI opdateres.
+    // Opretter en ny sang og tilføjer den til Observable list, så GUI opdateres.
     public void createSong(Song newSong) throws Exception {
         Song createdSong = songManager.createSong(newSong);
         songsAvailable.add(createdSong);
@@ -105,13 +105,19 @@ public class SongModel {
         songsOnAPlaylist.remove(song);
     }
 
-    // Formidler længden af sangen til: minutter:sekunder. (1:23)
+    // Formaterer længden af sangen til: timer:minutter:sekunder. (1:09:23) eller minutter:sekunder. (1:23)
+    // bruges også til tid på playliste
     public String formatDuration(int time) {
 
-        int minutes = time / 60;
+        int hours = time / 3600;
+        int minutes = (time % 3600) / 60;
         int seconds = time % 60;
 
-        return String.format("%d:%02d", minutes, seconds);
+        if (hours > 0) {
+            return String.format("%d:%02d:%02d", hours, minutes, seconds);
+        } else {
+            return String.format("%d:%02d", minutes, seconds);
+        }
     }
 
     // Giver os mulighed for at flytte sangens position på playlisten.

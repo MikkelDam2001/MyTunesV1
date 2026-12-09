@@ -37,13 +37,13 @@ public class DBConnector {
     }
 
 
-    //main bruges egentlig som en lille test om properties filen kan indlæses, at databaseoplysninger er korrekte, og at man kan oprette forbindelse til serveren
+    //main bruges som en lille test om properties filen kan indlæses, at databaseoplysninger er korrekte, og at man kan oprette forbindelse til serveren
     public static void main(String[] args) throws Exception {
         DBConnector databaseConnector = new DBConnector();
 
         try (Connection connection = databaseConnector.getConnection()) {
             System.out.println("Is it open? " + !connection.isClosed());
-        } //Connection gets closed here
+        } //checker om forbindelsen til databasen er åben
     }
 
 }
