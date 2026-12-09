@@ -56,7 +56,7 @@ public class SongDAO_DB implements ISongDataAcces {
         try (Connection conn = dbConnector.getConnection()) {
             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
-            // Bind parameters
+            // Binder parametre
             stmt.setString(1, newSong.getTitle());
             stmt.setString(2, newSong.getArtist());
             stmt.setString(3, newSong.getCategory());
@@ -94,7 +94,7 @@ public class SongDAO_DB implements ISongDataAcces {
         try (Connection conn = dbConnector.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            // bind parameters til ?
+            // binder parametre til ?
             stmt.setString(1, song.getTitle());
             stmt.setString(2, song.getArtist());
             stmt.setString(3, song.getCategory());
@@ -158,7 +158,7 @@ public class SongDAO_DB implements ISongDataAcces {
         // try-with-resources
         try (Connection conn = dbConnector.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            // bind parameters til ? nummer 1 (det eneste)
+            // binder parametre til ? nummer 1 (det eneste)
             stmt.setInt(1, playlist.getId());
 
             ResultSet rs = stmt.executeQuery();
@@ -194,7 +194,7 @@ public class SongDAO_DB implements ISongDataAcces {
         try (Connection conn = dbConnector.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            // bind parameters til ?
+            // binder parametre til ?
             stmt.setInt(1, playlist.getId());
             stmt.setInt(2, song.getId());
             stmt.setInt(3, playlist.getId());
@@ -214,7 +214,7 @@ public class SongDAO_DB implements ISongDataAcces {
         try (Connection conn = dbConnector.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            // bind parameters til ?
+            // binder parametre til ?
             stmt.setInt(1, playlist.getId());
             stmt.setInt(2, song.getId());
 

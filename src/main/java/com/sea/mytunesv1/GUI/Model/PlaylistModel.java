@@ -33,7 +33,7 @@ public class PlaylistModel {
         return playlistsAvailable;
     }
 
-    // Opetter en ny playlist og tilføjer den til Observable list, så GUI opdateres.
+    // Opretter en ny playlist og tilføjer den til Observable list, så GUI opdateres.
     public void createPlaylist(Playlist newPlaylist) throws Exception {
         Playlist createdPlaylist = playlistManager.createPlaylist(newPlaylist);
         playlistsAvailable.add(createdPlaylist);
