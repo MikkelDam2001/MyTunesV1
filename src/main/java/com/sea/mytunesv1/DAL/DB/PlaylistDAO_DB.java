@@ -24,7 +24,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
     public List<Playlist> getAllPlaylists() throws Exception {
         List<Playlist> playlists = new ArrayList<>();
 
-        // get data from db
+        // få data fra db
         // try-with-resources
         try (Connection conn = dbConnector.getConnection();
              Statement stmt = conn.createStatement()) {
@@ -57,7 +57,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
         try (Connection conn = dbConnector.getConnection()) {
             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
-            // Bind parameters
+            // Binder parametre
             stmt.setString(1,newPlaylist.getName());
 
             // kører sql forespørgslen
@@ -93,7 +93,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
         try (Connection conn = dbConnector.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)){
 
-            // bind parameters til ?
+            // binder parametre til ?
             stmt.setString(1, playlist.getName());
             stmt.setInt(2, playlist.getSongs());
             stmt.setInt(3, playlist.getTime());
@@ -121,13 +121,13 @@ public class PlaylistDAO_DB implements IPlaylistDataAcces {
              PreparedStatement stmtSongs = conn.prepareStatement(sqlSong);
             PreparedStatement stmtPlaylists = conn.prepareStatement(sqlPlaylist)){
 
-            // bind parameters til ? for sange på playlisten
+            // binder parametre til ? for sange på playlisten
             stmtSongs.setInt(1, playlist.getId());
 
             // kør sql forespørgsel
             stmtSongs.executeUpdate();
 
-            // bind parameters til ? for playlisten
+            // binder parametre til ? for playlisten
             stmtPlaylists.setInt(1, playlist.getId());
 
             // kør sql forespørgsel

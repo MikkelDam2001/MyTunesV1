@@ -41,7 +41,7 @@ public class SongModel {
         filteredList = new FilteredList<>(songsAvailable);
     }
 
-    // Opetter en ny sang og tilføjer den til Observable list, så GUI opdateres.
+    // Opretter en ny sang og tilføjer den til Observable list, så GUI opdateres.
     public void createSong(Song newSong) throws Exception {
         Song createdSong = songManager.createSong(newSong);
         songsAvailable.add(createdSong);

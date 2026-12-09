@@ -61,7 +61,7 @@ public class MainController {
 
     @FXML
     public TableColumn<Song, String> colTitle, colArtist,colCategory, colTime;
-    //Song = every row holds a song object.. String = columns show text
+    //Song = hver række indeholder et song objekt... String = kolonner viser tekst..
 
     @FXML
     public TableColumn<Playlist, String> colPlName, colPlNumOfSongs,colPlTime;
@@ -199,7 +199,7 @@ public class MainController {
 
         });
 
-        // Sætter columns i tblAllSongs.
+        // Sætter kolonner i tblAllSongs.
         colTitle.setCellValueFactory(new PropertyValueFactory<>("title"));
         colArtist.setCellValueFactory(new PropertyValueFactory<>("artist"));
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
@@ -210,7 +210,7 @@ public class MainController {
                 )
         );
 
-        //sætter colums i tblAllPlaylists.
+        //sætter kolonner i tblAllPlaylists.
         colPlName.setCellValueFactory(new PropertyValueFactory<>("name"));
 
         // GUI tblAllPlaylists viser antal sange på de forskellige playlists.
@@ -330,14 +330,14 @@ public class MainController {
     }
     @FXML
     public void handlePlayPause(ActionEvent actionEvent){
-        // Kalder tooglePlayPause metode fra musicController.
+        // Kalder togglePlayPause metode fra musicController.
         musicController.togglePlayPause();
     }
 
     @FXML
     public void handleNewPlaylist(ActionEvent actionEvent) throws IOException {
 
-        // SETS NEW PLAYLIST STAGE
+        // Sætter ny playlist stage
 
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("New/newplaylistdialog.fxml"));
@@ -360,7 +360,7 @@ public class MainController {
         Playlist selected = tblPlaylists.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
-        // SETS EDIT PLAYLIST STAGE
+        // Sætter edit playlist stage
 
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("Edit/editplaylistdialog.fxml"));
@@ -386,7 +386,7 @@ public class MainController {
         Playlist selected = tblPlaylists.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
-        // SETS DELETE PLAYLIST STAGE
+        // Sætter delete playlist stage
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("Delete/deleteplaylistdialog.fxml"));
         Parent root = loader.load();
@@ -464,7 +464,7 @@ public class MainController {
     @FXML
     public void handleNewSong(ActionEvent actionEvent) throws IOException {
 
-        // SETS NEW SONG STAGE.
+        // Sætter ny song stage
          FXMLLoader loader = new FXMLLoader(
                  MyTunesApp.class.getResource("New/newsongdialog.fxml"));
          Parent root = loader.load();
@@ -487,7 +487,7 @@ public class MainController {
         Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
-        // SETS EDIT SONG STAGE
+        // Sætter edit song stage
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("Edit/editsongdialog.fxml"));
         Parent root = loader.load();
@@ -510,7 +510,7 @@ public class MainController {
         Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
         if (selected == null) return;
 
-        // SETS DELETE SONG STAGE
+        // Sætter delete song stage
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("Delete/deletesongdialog.fxml"));
         Parent root = loader.load();
@@ -526,7 +526,7 @@ public class MainController {
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
 
-        // Refresh tables and lists
+        // Refresh tables og lists
         tblAllSongs.refresh();
         tblPlaylists.refresh();
         lstSongsOnPlaylist.refresh();

@@ -89,7 +89,7 @@ public class MusicController {
             currentSeconds.set(0);
             totalSeconds.set(0);
 
-            //får længde af den afspilte fil
+            //får længde af den afspillede fil
             player.setOnReady(() -> totalSeconds.set(player.getTotalDuration().toSeconds()));
             //opdater til den "rigtige tid" følger altså med som tiden går
             player.currentTimeProperty().addListener((obs, oldT, newT) -> currentSeconds.set(newT.toSeconds()));
