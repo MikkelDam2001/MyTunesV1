@@ -334,229 +334,291 @@ public class MainController {
         musicController.togglePlayPause();
     }
 
+    // button action: åbner newPlaylistDialog
     @FXML
     public void handleNewPlaylist(ActionEvent actionEvent) throws IOException {
 
-        // Sætter ny playlist stage
-
+    // Loader layoutet af new playlist vinduet fra FXML filen
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("New/newplaylistdialog.fxml"));
         Parent root = loader.load();
+
+        // Giver PlaylistController adgang til PlaylistModel, så user har mulighed for at gemme en ny playlist.
         PlaylistController playlistController = loader.getController();
         playlistController.setPlaylistModel(playlistModel);
 
-        // TJEK OP PÅ EVT SPAGHETTI KODE SENERE.
+        // sætter stage så dialogpane åbner foran mainview.
         Stage stage = new Stage();
         stage.setScene(new Scene(root));
         stage.setTitle("Add New Playlist");
+
+        // WINDOW_MODAL blokerer mainview indtil dialogpane er lukket igen.
         stage.initModality(Modality.WINDOW_MODAL);
         stage.initOwner(
                 ((Node)actionEvent.getSource()).getScene().getWindow() );
         stage.show();
     }
+
+    // button action: åbner editPlaylistDialog
     @FXML
     public void handleEditPlaylist(ActionEvent actionEvent) throws IOException {
-        //getter til valgt playliste
+
+        // Tjekker om user har valgt en bestemt playliste, som user vil edit.
         Playlist selected = tblPlaylists.getSelectionModel().getSelectedItem();
-        if (selected == null) return;
+        if (selected == null) return; // Returnerer ingenting, hvis user ikke har valgt en playlist.
 
-        // Sætter edit playlist stage
-
+        // Loader layoutet af edit playlist vinduet fra FXML filen.
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("Edit/editplaylistdialog.fxml"));
         Parent root = loader.load();
 
+        // Giver EditController adgang til PlaylistModel og den valgte playlist, user vil edit.
         EditController editController = loader.getController();
         editController.setPlaylistModel(playlistModel);
         editController.setSelectedPlaylist(selected);
 
+        // sætter stage så dialogpane åbner foran mainview.
         Stage stage = new Stage();
         stage.setScene(new Scene(root));
         stage.setTitle("Edit playlist");
+
+        // WINDOW_MODAL blokerer mainview indtil dialogpane er lukket igen.
         stage.initModality(Modality.WINDOW_MODAL);
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
 
+        // Refresher tblPlaylists så de nye ændringer til playlisten vises.
         tblPlaylists.refresh();
 
     }
+
+    // button action: åbner deletePlaylistDialog
     @FXML
     public void handleDeletePlaylist(ActionEvent actionEvent) throws IOException {
-        // TJEK OP PÅ EVT SPAGHETTI KODE SENERE.
+        // Tjekker om user har valgt en bestemt playliste, som user vil slette.
         Playlist selected = tblPlaylists.getSelectionModel().getSelectedItem();
-        if (selected == null) return;
+        if (selected == null) return; // Returnerer ingenting, hvis user ikke har valgt en playlist.
 
-        // Sætter delete playlist stage
+        // Loader layoutet af delete playlist vinduet fra FXML filen.
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("Delete/deleteplaylistdialog.fxml"));
         Parent root = loader.load();
 
+        // giver DeleteController adgang til PlaylistModel og den valgte playlist, user vil slette.
         DeleteController deleteController = loader.getController();
         deleteController.setPlaylistModel(playlistModel);
         deleteController.setSelectedPlaylist(selected);
 
+        // sætter stage så dialogpane åbner foran mainview.
         Stage stage = new Stage();
         stage.setScene(new Scene(root));
         stage.setTitle("Delete playlist");
+
+        // WINDOW_MODAL blokerer mainview indtil dialogpane er lukket igen.
         stage.initModality(Modality.WINDOW_MODAL);
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
 
-        //clear songsOnAPlaylist så den slettede playlist ikke vises, kun hvis den faktisk slettes.
+        // Clear playlisten for sange, så playlisten kan slettes.
         if (!playlistModel.getPlaylistsAvailable().contains(selected)) {
             songModel.getSongsOnAPlaylist().clear();
         }
 
-
     }
 
+    // Giver user mulighed for at rykke en sang op (-1) eller ned (1) på en playlist.
     private void moveSelectedSong(int step){
+
+        // finder den valgte sangs position og den valgte playlist
         int index = lstSongsOnPlaylist.getSelectionModel().getSelectedIndex();
         Playlist playlist = tblPlaylists.getSelectionModel().getSelectedItem();
+
+        // Tjekker om user har valgt en sang og en playlist
         if (index < 0 || playlist == null)
-            return;
+            return; // returnerer ingenting hvis ingen sang eller playlist er valgt.
 
         try {
+            // Gemmer den nye rækkefølge og opdaterer playlisten
             if (songModel.moveSongOnPlaylist(playlist, index, index + step)) {
+
+                /*
+                 Gør at user kan trykke adskillige gange på move knapperne,
+                 uden at skulle vælge den samme sang, hvis gang user vil move sangen.
+                 */
                 lstSongsOnPlaylist.getSelectionModel().select(index + step);
             }
         } catch (Exception err) {
             displayError(err);
         }
     }
+    // button action: flytter sangen op på playlisten
     @FXML
     private void handleMoveUp(ActionEvent actionEvent) {
         moveSelectedSong(-1);
     }
+    // button action: flytter sangen ned på playlisten
     @FXML
     private void handleMoveDown(ActionEvent actionEvent) {
         moveSelectedSong(1);
     }
+
+
     @FXML
     public void handleDeleteSongOnPlaylist(ActionEvent actionEvent) throws IOException {
-        // TJEK OP PÅ EVT SPAGHETTI KODE SENERE.
+
+        // Tjekker om user har valgt en bestemt sang på en playlist, som user vil fjerne.
         Playlist selectedPlaylist = tblPlaylists.getSelectionModel().getSelectedItem();
         Song selectedSong = lstSongsOnPlaylist.getSelectionModel().getSelectedItem();
+
+        // Returnerer ingenting, hvis user ikke har valgt en sang og en playlist.
         if (selectedPlaylist == null||selectedSong == null) return;
 
-        // Sætter delete song on playlist stage
+        // Loader layoutet af deleteSongOnPlaylist vinduet fra FXML filen.
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("Delete/deletesongonplaylistdialog.fxml"));
         Parent root = loader.load();
 
+        // Giver DeleteController adgang til SongModel, Playlisten og den valgte som user vil fjerne.
         DeleteController deleteController = loader.getController();
         deleteController.setSongModel(songModel);
         deleteController.setSelectedPlaylist(selectedPlaylist);
         deleteController.setSelectedSong(selectedSong);
 
+        // sætter stage så dialogpane åbner foran mainview.
         Stage stage = new Stage();
         stage.setScene(new Scene(root));
         stage.setTitle("Delete song from playlist");
+
+        // WINDOW_MODAL blokerer mainview, indtil dialogpane er lukket igen.
         stage.initModality(Modality.WINDOW_MODAL);
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
 
+        // Refresher tblPlaylists så de nye ændringer til playlisten vises.
         tblPlaylists.refresh();
 
     }
 
-
     @FXML
     public void handleNewSong(ActionEvent actionEvent) throws IOException {
 
-        // Sætter ny song stage
+        // Loader layoutet af newSongDialog vinduet fra FXML filen.
          FXMLLoader loader = new FXMLLoader(
                  MyTunesApp.class.getResource("New/newsongdialog.fxml"));
          Parent root = loader.load();
 
+         // Giver SongController adgang til SongModel, så user kan gemme den nye sang.
          SongController songController = loader.getController();
          songController.setSongModel(songModel);
 
+         // Sætter stage så dialogpane åbner foran mainview.
          Stage stage = new Stage();
          stage.setScene(new Scene(root));
          stage.setTitle("Add new song");
+
+         // WINDOW_MODAL blokerer mainview, indtil dialogpane er lukket igen.
          stage.initModality(Modality.WINDOW_MODAL);
          stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
          stage.showAndWait();
 
+         // Refrsher tblAllSongs, så den nye sang vises på tblAllSongs.
          tblAllSongs.refresh();
     }
 
     @FXML
     public void handleEditSong(ActionEvent actionEvent) throws IOException {
-        Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
-        if (selected == null) return;
 
-        // Sætter edit song stage
+        // Tjekker om user har valgt en bestemt sang, som user vil edit.
+        Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
+        if (selected == null) return; // Returnerer ingenting, hvis user ikke har valgt en sang.
+
+        // Loader layoutet af editSongDialog vinduet fra FXML filen.
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("Edit/editsongdialog.fxml"));
         Parent root = loader.load();
 
+        // Giver EditController adgang til SongModel og den sang user vil edit.
         EditController editController = loader.getController();
         editController.setSongModel(songModel);
         editController.setSelectedSong(selected);
 
+        // Sætter stage, så dialogpane åbner foran mainview
         Stage stage = new Stage();
         stage.setScene(new Scene(root));
         stage.setTitle("Edit song");
+
+        // WINDOW_MODAL blokerer mainview, indtil dialogpane er lukket igen.
         stage.initModality(Modality.WINDOW_MODAL);
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
 
+        // Refresher tblAllSongs så ændringerne vises på tblAllSongs.
         tblAllSongs.refresh();
     }
     @FXML
     public void handleDeleteSong(ActionEvent actionEvent) throws Exception {
-        Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
-        if (selected == null) return;
 
-        // Sætter delete song stage
+        // Tjekker om user har valgt en bestemt sang, som user vil slette.
+        Song selected = tblAllSongs.getSelectionModel().getSelectedItem();
+        if (selected == null) return; // Returnerer ingenting, hvis user ikke har valgt en sang
+
+        // Loader layoutet af deleteSongDialog vinduet fra FXML filen.
         FXMLLoader loader = new FXMLLoader(
                 MyTunesApp.class.getResource("Delete/deletesongdialog.fxml"));
         Parent root = loader.load();
 
+        // Giver DeleteController adgang til SongModel og den sang, som user vil slette.
         DeleteController deleteController = loader.getController();
         deleteController.setSongModel(songModel);
         deleteController.setSelectedSong(selected);
 
+        // sætter stage, så dialogpane åbner foran mainview.
         Stage stage = new Stage();
         stage.setScene(new Scene(root));
         stage.setTitle("Delete Song");
+
+        // WINDOW_MODAL blokerer mainview, indtil dialogpane er lukket igen.
         stage.initModality(Modality.WINDOW_MODAL);
         stage.initOwner(((Node) actionEvent.getSource()).getScene().getWindow());
         stage.showAndWait();
 
-        // Refresh tables og lists
+        // Refresh tables og lists, så ændringerne vises.
         tblAllSongs.refresh();
         tblPlaylists.refresh();
         lstSongsOnPlaylist.refresh();
 
-        //her genindlæser man sangene og opdatere playlistens liste med det samme, så man kan se de opdaterede sange...
+        // Finder den playliste brugeren har valgt i tabellen
         Playlist selectedPlaylist = tblPlaylists.getSelectionModel().getSelectedItem();
 
+        // Hvis en playlist er valgt indlæses de sange, som er på playlisten igen, så playlisten er opdateret
         if (selectedPlaylist != null) {
             songModel.songsOnPlaylist(selectedPlaylist);
         }
     }
 
-
+    // button action: skifter mellem "filter" og "Clear", afhængigt af om user har filtreret eller ej.
     public void handleFilterSongs(ActionEvent actionEvent) throws Exception {
+        // button viser teksten "Filter"
         if (btnFilterSongs.getText().equals("Filter")) {
 
+            // Får teksten som user har skrevet.
             String searchText = txtSearchSongs.getText();
 
+            // Viser kun sange der matcher teksten, user har skrevet.
             songModel.searchSongs(searchText);
 
+            // Skifter button til "Clear".
             btnFilterSongs.setText("Clear");
-
         } else {
 
+            // Clear søgefeltet
             txtSearchSongs.clear();
 
+            // gør at, når user trykker clear, så vises alle sange igen på tblAllSongs.
             String searchText = txtSearchSongs.getText();
-
             songModel.searchSongs(searchText);
 
+            // Skifter button tilbage til "Filter"
             btnFilterSongs.setText("Filter");
         }
     }
