@@ -54,11 +54,6 @@ public class MainController {
     @FXML
     private Slider sldSongProgress;
 
-    /* BLIVER MÅSKE BRUGT NÅR VI ADDER METHOD
-    @FXML
-    private Button btnMoveUp, btnMoveDown, btnDeleteSongOnPlaylist;
-     */
-
     @FXML
     public TableColumn<Song, String> colTitle, colArtist,colCategory, colTime;
     //Song = hver række indeholder et song objekt... String = kolonner viser tekst..
