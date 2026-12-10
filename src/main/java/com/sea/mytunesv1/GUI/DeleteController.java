@@ -31,7 +31,6 @@ public class DeleteController {
         this.selectedSong = selectedSong;
     }
 
-
     @FXML
     public void handleSongDeleteFinal(ActionEvent actionEvent) throws Exception {
         //Høre til "er du sikker" dialogen for delete song
@@ -72,7 +71,6 @@ public class DeleteController {
     public void setSelectedPlaylist(Playlist selected) {
         this.selectedPlaylist = selected;
     }
-
 
     @FXML
     public void handlePLDeleteFinal(ActionEvent actionEvent) throws Exception {

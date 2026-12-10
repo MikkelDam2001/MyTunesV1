@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class PlaylistManager {
-    private PlaylistSearcher playlistSearcher = new PlaylistSearcher();
     private IPlaylistDataAcces playlistDAO;
     private SongDAO_DB songDAO;
 
@@ -24,12 +23,7 @@ public class PlaylistManager {
     // Returnerer alle playlists fra DAL laget.
     public List<Playlist> getAllPlaylists() throws Exception {
         return playlistDAO.getAllPlaylists();
-    }
-    // Returnerer den playlist der matcher playlist navnet fra allPlaylist.
-    public List<Playlist> searchPlaylists(String query) throws Exception {
-        List<Playlist> allPlaylists = getAllPlaylists();
-        List<Playlist> searchResult = PlaylistSearcher.search(allPlaylists, query);
-        return searchResult;
+
     }
     // Gemmer en ny playlist og returnerer playlisten.
     public Playlist createPlaylist (Playlist newPlaylist) throws Exception {
