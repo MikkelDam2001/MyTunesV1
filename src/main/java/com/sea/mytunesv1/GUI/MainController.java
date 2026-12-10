@@ -260,7 +260,7 @@ public class MainController {
                 if (selected == null) return;
                     try {
                         songModel.addSongToPlaylist(selected, playlist);
-                        // Update playlist table
+                        // Opdater playlist tabel
                         tblPlaylists.refresh();
                     }
                     catch (Exception ex) {
